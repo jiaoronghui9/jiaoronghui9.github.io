@@ -168,8 +168,10 @@
         </div>
       </div>
       <div class="contact-form">
-        <form action="https://formsubmit.co/sales@taixinchang.com" method="POST">
+        <form id="pac-quote-form" action="https://formsubmit.co/sales@taixinchang.com" method="POST">
           <input type="hidden" name="source_page" value="https://taixinchang.com/polyaluminum-chloride-powder.html">
+          <input type="hidden" name="inquiry_source" disabled>
+          <input type="hidden" name="inquiry_campaign" disabled>
           <input type="hidden" name="_subject" value="PAC Powder Inquiry - taixinchang.com">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" value="https://taixinchang.com/thank-you.html">
@@ -225,6 +227,27 @@
           <p class="market-note">Our current market focus is Southeast Asia. Inquiries from other regions are welcome. Shipping feasibility is reviewed for each product and destination.</p>
           <p class="form-help">Product availability, documents and quotation details are confirmed after reviewing your requirements. If the form does not complete, <a href="mailto:sales@taixinchang.com?subject=Website%20inquiry%3A%20polyaluminum-chloride-powder.html">email sales@taixinchang.com</a>.</p>
         </form>
+        <script id="pac-inquiry-source">
+(() => {
+  const form = document.getElementById('pac-quote-form');
+  if (!form) return;
+  const params = new URLSearchParams(window.location.search);
+  const value = (name) => {
+    const values = params.getAll(name);
+    return values.length === 1 ? values[0].toLowerCase() : '';
+  };
+  const source = value('utm_source');
+  if (source !== 'facebook' && source !== 'linkedin') return;
+  const sourceField = form.elements.namedItem('inquiry_source');
+  sourceField.value = source;
+  sourceField.disabled = false;
+  if (value('utm_campaign') === 'pac-quote-202612') {
+    const campaignField = form.elements.namedItem('inquiry_campaign');
+    campaignField.value = 'pac-quote-202612';
+    campaignField.disabled = false;
+  }
+})();
+        </script>
       </div>
     </div>
   </div>
