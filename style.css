@@ -949,3 +949,55 @@ footer a:hover { text-decoration: underline; }
 #products .product-card .product-img { height: 200px; flex-shrink: 0; background: #f7f9fa; border-bottom: 1px solid var(--border); }
 #products .product-card .product-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 #products .product-image-note { margin-bottom: 0; }
+
+.hero-products-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #c3e7ed;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.product-body .product-image-note {
+  color: var(--text-light);
+  font-size: 0.875rem;
+}
+
+.inquiry-hero .hero-cta { margin-top: 18px; }
+.inquiry-hero-layout { display: grid; gap: 24px; align-items: center; }
+.inquiry-photo { margin: 0; max-width: 440px; }
+.inquiry-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.inquiry-photo figcaption { color: #d5e8eb; font-size: 0.875rem; margin-top: 8px; }
+
+@media (min-width: 769px) {
+  .inquiry-hero-layout:has(.inquiry-photo) {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 38%);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero .hero-copy .hero-cta,
+  .inquiry-hero .hero-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .hero .hero-copy .hero-cta > a,
+  .inquiry-hero .hero-cta > a { width: auto; padding: 12px 13px; text-align: center; }
+  .inquiry-hero { padding-top: 92px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+  .footer-logo { overflow-wrap: anywhere; }
+}
+
+.carbon-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 18px;
+}
+.carbon-jumps a { color: #c3e7ed; text-decoration: underline; padding: 8px 0; }
+.carbon-grid article[id],
+.carbon-anchor,
+#inquiry-form { scroll-margin-top: 86px; }
+.carbon-grid .catalog-card h3 { margin: 0; }
+.carbon-grid .catalog-card .text-link { width: fit-content; }
+.carbon-photo { display: block; width: 100%; height: auto; border-radius: 6px; }
+html:has(#inquiry-form:target) { scroll-behavior: auto; }
+#inquiry-form:target { grid-row: 1; }
