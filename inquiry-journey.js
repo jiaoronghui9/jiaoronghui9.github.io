@@ -16,7 +16,8 @@
     utm_content: ['product_post', 'company_profile', 'pac_powder_post', 'pellet_crushed', 'honeycomb', 'pam', 'home_quote']
   };
   var applications = new Set(['wastewater-coagulation', 'sludge-dewatering', 'filter-media-replacement']);
-  var products = new Set(['water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon', 'anionic-pam', 'nonionic-pam', 'pac-liquid']);
+  var products = new Set(['water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon', 'anionic-pam', 'nonionic-pam', 'pac-liquid', 'pac', 'pac-pam']);
+  var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection']);
 
   function campaignFrom(params) {
     var source = (params.get('utm_source') || '').toLowerCase();
@@ -45,6 +46,8 @@
   var campaign = campaignFrom(params);
   var internal = referrer && referrer.origin === location.origin;
   var sourceHint = params.get('inquiry_source');
+  var linkedGuide = params.get('inquiry_guide');
+  var guide = page.dataset.inquiryGuide || (internal && inquiryGuides.has(linkedGuide) ? linkedGuide : '');
   var knownReferrals = new Set(['google', 'bing', 'facebook', 'linkedin', 'referral']);
   var isTagged = keys.some(function (key) { return params.has(key); });
   try {
@@ -63,16 +66,19 @@
     // The internal links carry these public campaign labels independently of storage.
   }
 
-  var productPaths = new Set([
+  var attributedPaths = new Set([
     '/coal-based-activated-carbon.html', '/anionic-polyacrylamide.html',
-    '/nonionic-polyacrylamide.html', '/polyaluminum-chloride-liquid.html'
+    '/nonionic-polyacrylamide.html', '/polyaluminum-chloride-liquid.html',
+    '/pac-dosage-calculation.html', '/pac-vs-pam-flocculant-selection.html'
   ]);
   document.querySelectorAll('a[href]').forEach(function (link) {
-    if (link.origin !== location.origin ||
-        (!link.hasAttribute('data-inquiry-route') && !productPaths.has(link.pathname))) return;
+    if (link.origin !== location.origin || link.getAttribute('href').charAt(0) === '#' ||
+        (!link.hasAttribute('data-inquiry-route') && !link.hasAttribute('data-inquiry-guide-link') &&
+         !attributedPaths.has(link.pathname))) return;
     var target = new URL(link.href);
     Object.keys(campaign).forEach(function (key) { target.searchParams.set(key, campaign[key]); });
     if (knownReferrals.has(source)) target.searchParams.set('inquiry_source', source);
+    if (guide) target.searchParams.set('inquiry_guide', guide);
     link.href = target.href;
   });
 
@@ -113,6 +119,7 @@
     try {
       window.clarity('set', 'inquiry_context', [channel, product, application, source].join('|'));
       window.clarity('set', 'inquiry_campaign', attributionCampaign);
+      if (guide) window.clarity('set', 'inquiry_guide', guide);
       if (!(channel === 'wa' && page.dataset.inquiryExistingWa === 'true')) window.clarity('event', channel + '_click');
     } catch (_) {
       // A tracking failure should not affect the contact link.
