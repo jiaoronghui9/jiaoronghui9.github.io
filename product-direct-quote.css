@@ -1,0 +1,31 @@
+/* Used only on product pages with direct quote links. */
+.product-quote-hero .lead { max-width: 49rem; margin-bottom: 14px; }
+.product-quote-hero .spec-chips { margin-bottom: 14px; }
+.product-quote-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.product-quote-actions > a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 10px 16px; line-height: 1.35; text-align: center; }
+.product-quote-actions > a span + span { margin-top: 2px; font-size: 0.72rem; font-weight: 500; overflow-wrap: anywhere; }
+.product-quote-actions .product-quote-wa span + span { white-space: nowrap; }
+.product-contact-section p { max-width: 42rem; color: #d5e8eb; }
+.product-hero-detail, .product-jump-links a, .product-contact-section p a { color: #c4eaf4; text-decoration: underline; text-underline-offset: 0.19em; }
+.product-hero-detail { display: inline-block; padding-top: 12px; }
+.product-jump-links, .product-compare-links, .product-card-choices { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.product-jump-links { margin-top: 16px; }
+.product-jump-links a { padding: 5px 0; }
+.product-compare-links a, .product-card-choices a { color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 0.18em; }
+.product-form-card, .product-anchor, #inquiry-form { scroll-margin-top: 88px; }
+.product-form-photo { display: block; width: 100%; height: auto; border-radius: 6px; }
+.product-card-choices { margin-top: auto; }
+.product-reference-photo { margin: 0; max-width: 300px; }
+.product-reference-photo img { display: block; width: auto; max-width: 100%; height: auto; border-radius: 6px; }
+.product-reference-photo figcaption { margin-top: 8px; color: var(--text-light); }
+.product-quote-hero ~ .product-contact-section .product-quote-actions { max-width: 40rem; }
+
+@media (max-width: 480px) {
+  .product-quote-hero { padding-top: 86px; padding-bottom: 32px; }
+  .product-quote-hero h1 { font-size: clamp(1.85rem, 7.9vw, 2.4rem); line-height: 1.12; }
+  .product-quote-hero .breadcrumb { margin-bottom: 10px; }
+  .product-quote-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-quote-actions > a { min-width: 0; width: auto; padding: 10px 8px; }
+  body:has(.product-quote-hero) .footer-links { flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+  body:has(.product-quote-hero) .footer-logo { overflow-wrap: anywhere; }
+}
