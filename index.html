@@ -203,6 +203,30 @@
 </script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home-inquiry.css">
+<style>
+  .home-carbon-form-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .home-carbon-form-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 1px solid #348092;
+    border-radius: 5px;
+    color: #0d596b;
+    font-size: 0.85rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .home-carbon-form-links a:hover { background: #edf5f6; }
+  .home-carbon-form-links a:focus-visible { outline: 2px solid #0d6980; outline-offset: 2px; }
+</style>
 <!-- Microsoft Clarity analytics -->
 <script src="analytics.js" defer></script>
 <script src="inquiry-journey.js" defer></script>
@@ -298,7 +322,21 @@
       <div class="product-card"><div class="product-img"><img src="images/pac.svg" alt="PAC powder appearance reference" width="800" height="533" loading="lazy" decoding="async"></div><div class="product-code" aria-hidden="true">PAC</div><div class="product-body"><span class="product-tag">PAC Series</span><h3><a href="polyaluminum-chloride-powder.html">PAC Solid (Powder)</a></h3><p>Solid polyaluminium chloride for drinking-water treatment and industrial wastewater applications, subject to grade selection.</p><div class="product-specs"><span class="spec-item"><strong>Al₂O₃:</strong> 20–30%</span></div><a class="product-link" href="polyaluminum-chloride-powder.html">View product details <span aria-hidden="true">↗</span></a></div></div>
       <div class="product-card"><div class="product-img"><img src="images/pacliquid.svg" alt="Liquid PAC appearance reference" width="527" height="500" loading="lazy" decoding="async"></div><div class="product-code" aria-hidden="true">PAC LIQUID</div><div class="product-body"><span class="product-tag">PAC Series</span><h3><a href="polyaluminum-chloride-liquid.html">PAC Liquid</a></h3><p>Liquid polyaluminium chloride for water-treatment systems using liquid chemical dosing.</p><div class="product-specs"><span class="spec-item"><strong>Al₂O₃:</strong> Approx. 10%+ (liquid)</span></div><a class="product-link" href="polyaluminum-chloride-liquid.html">View product details <span aria-hidden="true">↗</span></a></div></div>
       <div class="product-card"><div class="product-img"><img src="images/pfs.svg" alt="PFS powder appearance reference" width="523" height="370" loading="lazy" decoding="async"></div><div class="product-code" aria-hidden="true">PFS</div><div class="product-body"><span class="product-tag">Coagulant</span><h3><a href="polyferric-sulfate.html">PFS (Polyferric Sulfate)</a></h3><p>Iron-based coagulant available in liquid and solid forms for water and wastewater treatment.</p><div class="product-specs"><span class="spec-item"><strong>Total Fe:</strong> Approx. 11% liquid / 19% solid</span></div><a class="product-link" href="polyferric-sulfate.html">View product details <span aria-hidden="true">↗</span></a></div></div>
-      <div class="product-card"><div class="product-img"><img src="images/activated-carbon-packaging-reference.jpg" alt="Activated carbon packaging reference" width="1440" height="810" loading="lazy" decoding="async"></div><div class="product-code" aria-hidden="true">ACTIVATED CARBON</div><div class="product-body"><span class="product-tag">Filter Media</span><h3><a href="coal-based-activated-carbon.html">Coal-based Activated Carbon</a></h3><p>Crushed, briquetted and powdered coal-carbon grades for water treatment and process adsorption.</p><div class="product-specs"><span class="spec-item"><strong>Types:</strong> Crushed / Briquetted / Powdered</span></div><a class="product-link" href="coal-based-activated-carbon.html">View product details <span aria-hidden="true">↗</span></a></div></div>
+    <div class="product-card" id="home-activated-carbon">
+      <div class="product-img"><img src="images/activated-carbon-packaging-reference.jpg" alt="Activated carbon packaging reference" width="1440" height="810" loading="lazy" decoding="async"></div>
+      <div class="product-code" aria-hidden="true">ACTIVATED CARBON</div>
+      <div class="product-body">
+        <span class="product-tag">Filter Media</span>
+        <h3><a href="coal-based-activated-carbon.html">Activated Carbon</a></h3>
+        <p>Compare carbon forms for water treatment and process adsorption.</p>
+        <div class="home-carbon-form-links" role="group" aria-label="Activated carbon forms">
+          <a href="coal-based-activated-carbon.html#pellet">Pellet carbon</a>
+          <a href="coal-based-activated-carbon.html#honeycomb">Honeycomb carbon</a>
+        </div>
+        <div class="product-specs"><span class="spec-item"><strong>Other forms:</strong> Crushed / Briquetted / Powdered</span></div>
+        <a class="product-link" href="coal-based-activated-carbon.html">View product details <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
       <div class="product-card"><div class="product-img"><img src="images/sodium-acetate-trihydrate-catalog.png" alt="Sodium acetate trihydrate catalogue reference" width="657" height="500" loading="lazy" decoding="async"></div><div class="product-code" aria-hidden="true">SODIUM ACETATE</div><div class="product-body"><span class="product-tag">Carbon Source</span><h3><a href="sodium-acetate.html">Sodium Acetate</a></h3><p>Explore sodium acetate trihydrate for biological denitrification. Compare grades on the same assay basis.</p><div class="product-specs"><span class="spec-item"><strong>Trihydrate:</strong> Confirm assay basis and selected grade</span></div><a class="product-link" href="sodium-acetate-trihydrate.html">View trihydrate details <span aria-hidden="true">↗</span></a></div></div>
       <div class="product-card"><div class="product-img"><img src="images/pafc-catalog-reference.png" alt="PAFC powder catalogue appearance reference" width="216" height="288" loading="lazy" decoding="async"></div><div class="product-code" aria-hidden="true">PAFC</div><div class="product-body"><span class="product-tag">Composite Coagulant</span><h3><a href="poly-aluminum-ferric-chloride.html">PAFC</a></h3><p>Aluminum- and iron-based composite coagulant for selected water and industrial wastewater treatment applications.</p><div class="product-specs"><span class="spec-item"><strong>Al₂O₃ / Fe₂O₃:</strong> Approx. 10–29% / 1–6%; basicity: 60–95%</span></div><a class="product-link" href="poly-aluminum-ferric-chloride.html">View product details <span aria-hidden="true">↗</span></a></div></div>
       <div class="product-card"><div class="product-img"><img src="images/hypochlorite.svg" alt="Sodium hypochlorite appearance reference" width="275" height="205" loading="lazy" decoding="async"></div><div class="product-code" aria-hidden="true">NaOCl</div><div class="product-body"><span class="product-tag">Disinfectant</span><h3><a href="sodium-hypochlorite.html">Sodium Hypochlorite</a></h3><p>Liquid disinfectant for water-treatment applications. Concentration and product requirements are confirmed for the selected grade.</p><div class="product-specs"><span class="spec-item"><strong>Available chlorine:</strong> Approx. 5–13%</span></div><a class="product-link" href="sodium-hypochlorite.html">View product details <span aria-hidden="true">↗</span></a></div></div>
