@@ -1,0 +1,37 @@
+/* Solid PAC inquiry page. Shared site styles stay in style.css. */
+.pac-hero .hero-cta { margin-top: 18px; align-items: stretch; }
+.pac-hero .inquiry-hero-layout { display: grid; gap: 24px; align-items: center; }
+.pac-hero .inquiry-photo { margin: 0; max-width: 440px; }
+.pac-hero .inquiry-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.pac-hero .inquiry-photo figcaption { color: #d5e8eb; font-size: 0.875rem; margin-top: 8px; }
+.pac-hero .lead { margin-bottom: 12px; }
+.pac-hero .spec-chips { margin-bottom: 12px; }
+.pac-sourcing { max-width: 42rem; color: #d5e8eb; }
+.pac-hero .hero-cta > a { display: flex; justify-content: center; align-items: center; gap: 0; }
+.pac-hero .hero-cta .pac-whatsapp { flex-direction: column; line-height: 1.35; }
+.pac-whatsapp span + span { font-size: 0.78rem; font-weight: 500; white-space: nowrap; }
+.pac-hero .pac-direct-email { flex-direction: column; line-height: 1.35; min-width: 0; }
+.pac-direct-email span + span { font-size: 0.7rem; font-weight: 500; overflow-wrap: anywhere; }
+.pac-packaging-layout { display: grid; gap: 20px; align-items: start; }
+.pac-packaging-photo { margin: 0; max-width: 320px; }
+.pac-packaging-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.pac-packaging-photo figcaption { margin-top: 8px; color: var(--text-light); }
+.pac-contact-alternatives { max-width: 620px; }
+.contact .pac-contact-alternatives p { color: #d5e8eb; }
+.pac-contact-alternatives .hero-cta { margin-top: 18px; }
+
+@media (min-width: 769px) {
+  .pac-hero .inquiry-hero-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 38%); gap: 40px; }
+  .pac-packaging-layout { grid-template-columns: minmax(0, 1fr) minmax(240px, 30%); }
+}
+
+@media (max-width: 480px) {
+  .pac-hero { padding-top: 84px; }
+  .pac-hero .inquiry-hero-layout { gap: 17px; }
+  .pac-hero h1 { font-size: clamp(2.2rem, 9vw, 2.65rem); }
+  .pac-hero .breadcrumb { margin-bottom: 8px; }
+  .pac-hero .hero-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pac-hero .hero-cta > a { width: auto; padding: 12px 13px; text-align: center; min-height: 54px; }
+  [data-pac-contact-mode="temporary"] .footer-links { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+  [data-pac-contact-mode="temporary"] .footer-logo { overflow-wrap: anywhere; }
+}
