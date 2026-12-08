@@ -16,7 +16,11 @@
     utm_content: ['product_post', 'company_profile', 'pac_powder_post', 'pellet_crushed', 'honeycomb', 'pam', 'home_quote']
   };
   var applications = new Set(['wastewater-coagulation', 'sludge-dewatering', 'filter-media-replacement']);
-  var products = new Set(['water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon', 'anionic-pam', 'nonionic-pam', 'pac-liquid', 'pac', 'pac-pam']);
+  var products = new Set([
+    'water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon',
+    'anionic-pam', 'nonionic-pam', 'pac-liquid', 'pac', 'pac-pam',
+    'pfs', 'pafc', 'sodium-acetate', 'sodium-acetate-trihydrate'
+  ]);
   var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection']);
 
   function campaignFrom(params) {
@@ -69,7 +73,9 @@
   var attributedPaths = new Set([
     '/coal-based-activated-carbon.html', '/anionic-polyacrylamide.html',
     '/nonionic-polyacrylamide.html', '/polyaluminum-chloride-liquid.html',
-    '/pac-dosage-calculation.html', '/pac-vs-pam-flocculant-selection.html'
+    '/pac-dosage-calculation.html', '/pac-vs-pam-flocculant-selection.html',
+    '/polyferric-sulfate.html', '/poly-aluminum-ferric-chloride.html',
+    '/sodium-acetate.html', '/sodium-acetate-trihydrate.html'
   ]);
   document.querySelectorAll('a[href]').forEach(function (link) {
     if (link.origin !== location.origin || link.getAttribute('href').charAt(0) === '#' ||
