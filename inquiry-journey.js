@@ -75,6 +75,29 @@
   var defaultApplication = page.dataset.inquiryDefault || 'general';
   var attributionCampaign = campaign.utm_campaign || (params.has('utm_campaign') ? 'other' : 'none');
 
+  if (page.dataset.inquiryPage === 'home') {
+    var applicationEvents = {
+      'wastewater-coagulation': { product: 'pac-powder', event: 'application_wastewater_coagulation_click' },
+      'sludge-dewatering': { product: 'cationic-pam', event: 'application_sludge_dewatering_click' },
+      'filter-media-replacement': { product: 'crushed-carbon', event: 'application_filter_media_replacement_click' }
+    };
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[data-inquiry-route]');
+      if (!link || typeof window.clarity !== 'function') return;
+      var application = link.dataset.inquiryRoute;
+      if (!applications.has(application)) return;
+      var entry = applicationEvents[application];
+      try {
+        window.clarity('set', 'application_context', [entry.product, application, source].join('|'));
+        window.clarity('set', 'application_campaign', attributionCampaign);
+        window.clarity('event', entry.event);
+      } catch (_) {
+        // A tracking failure should not affect the application link.
+      }
+    }, true);
+  }
+
   document.addEventListener('click', function (event) {
     var link = event.target.closest('a[href^="https://wa.me/8619937378850?"], a[href="mailto:sales@taixinchang.com"]');
     if (!link || typeof window.clarity !== 'function') return;
