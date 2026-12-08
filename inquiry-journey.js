@@ -16,7 +16,7 @@
     utm_content: ['product_post', 'company_profile', 'pac_powder_post', 'pellet_crushed', 'honeycomb', 'pam', 'home_quote']
   };
   var applications = new Set(['wastewater-coagulation', 'sludge-dewatering', 'filter-media-replacement']);
-  var products = new Set(['water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon']);
+  var products = new Set(['water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon']);
 
   function campaignFrom(params) {
     var source = (params.get('utm_source') || '').toLowerCase();
@@ -63,7 +63,8 @@
     // The internal links carry these public campaign labels independently of storage.
   }
 
-  document.querySelectorAll('a[data-inquiry-route]').forEach(function (link) {
+  var catalogLinks = 'a[href="coal-based-activated-carbon.html"], a[href^="coal-based-activated-carbon.html#"]';
+  document.querySelectorAll('a[data-inquiry-route], ' + catalogLinks).forEach(function (link) {
     var target = new URL(link.href);
     if (target.origin !== location.origin) return;
     Object.keys(campaign).forEach(function (key) { target.searchParams.set(key, campaign[key]); });
@@ -99,10 +100,11 @@
   }
 
   document.addEventListener('click', function (event) {
-    var link = event.target.closest('a[href^="https://wa.me/8619937378850?"], a[href="mailto:sales@taixinchang.com"]');
+    var link = event.target.closest('a[href^="https://wa.me/8619937378850?"], a[href="mailto:sales@taixinchang.com"], a[data-inquiry-product][href^="mailto:sales@taixinchang.com?"]');
     if (!link || typeof window.clarity !== 'function') return;
     var channel = link.protocol === 'mailto:' ? 'email' : 'wa';
     var product = products.has(link.dataset.inquiryProduct) ? link.dataset.inquiryProduct : page.dataset.inquiryProduct;
+    if (page.dataset.inquiryPage === 'carbon-catalog' && !product) return;
     var application = applications.has(link.dataset.inquiryApplication) ? link.dataset.inquiryApplication : applications.has(route) ? route : defaultApplication;
     try {
       window.clarity('set', 'inquiry_context', [channel, product, application, source].join('|'));
