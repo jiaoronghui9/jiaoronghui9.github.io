@@ -1,0 +1,92 @@
+'use strict';
+
+(function () {
+  var page = document.querySelector('[data-inquiry-page]');
+  if (!page) return;
+
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  var storageKey = 'txc-inquiry-journey';
+  var sourceAliases = new Map([
+    ['fb', 'facebook'], ['facebook', 'facebook'], ['li', 'linkedin'], ['linkedin', 'linkedin'],
+    ['google', 'google'], ['bing', 'bing'], ['whatsapp', 'whatsapp'], ['email', 'email'], ['newsletter', 'newsletter']
+  ]);
+  var allowed = {
+    utm_medium: ['social', 'organic_social', 'paid_social', 'organic', 'referral', 'email', 'cpc'],
+    utm_campaign: ['pac-quote-202612', 'pac_powder_quote_202612', 'dec2026_product_videos', 'activated_carbon_forms', 'water_treatment_pam', 'water_treatment_chemicals', 'site_inquiry_202612'],
+    utm_content: ['product_post', 'company_profile', 'pac_powder_post', 'pellet_crushed', 'honeycomb', 'pam', 'home_quote']
+  };
+  var applications = new Set(['wastewater-coagulation', 'sludge-dewatering', 'filter-media-replacement']);
+  var products = new Set(['water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon']);
+
+  function campaignFrom(params) {
+    var source = (params.get('utm_source') || '').toLowerCase();
+    var tagged = {};
+    if (source) tagged.utm_source = sourceAliases.get(source) || 'other';
+    keys.filter(function (key) { return key !== 'utm_source'; }).forEach(function (key) {
+      var value = params.get(key);
+      if (allowed[key].includes(value)) tagged[key] = value;
+    });
+    return tagged;
+  }
+
+  function referrerSource(referrer) {
+    if (!referrer) return 'direct';
+    var host = referrer.hostname;
+    if (/(?:^|\.)google\.(?:com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/.test(host)) return 'google';
+    if (/(?:^|\.)bing\.com$/.test(host)) return 'bing';
+    if (/(?:^|\.)facebook\.com$/.test(host) || host === 'fb.com') return 'facebook';
+    if (/(?:^|\.)linkedin\.com$/.test(host)) return 'linkedin';
+    return referrer.origin === location.origin ? 'direct' : 'referral';
+  }
+
+  var params = new URLSearchParams(location.search);
+  var referrer = null;
+  try { if (document.referrer) referrer = new URL(document.referrer); } catch (_) {}
+  var campaign = campaignFrom(params);
+  var internal = referrer && referrer.origin === location.origin;
+  var sourceHint = params.get('inquiry_source');
+  var knownReferrals = new Set(['google', 'bing', 'facebook', 'linkedin', 'referral']);
+  var isTagged = keys.some(function (key) { return params.has(key); });
+  try {
+    if (!isTagged && internal) {
+      var previous = new URLSearchParams(sessionStorage.getItem(storageKey) || '');
+      campaign = campaignFrom(previous);
+      if (!sourceHint) sourceHint = previous.get('inquiry_source');
+    }
+  } catch (_) {}
+  var source = campaign.utm_source || (internal && knownReferrals.has(sourceHint) ? sourceHint : referrerSource(referrer));
+  try {
+    var saved = new URLSearchParams(campaign);
+    saved.set('inquiry_source', source);
+    sessionStorage.setItem(storageKey, saved);
+  } catch (_) {
+    // The internal links carry these public campaign labels independently of storage.
+  }
+
+  document.querySelectorAll('a[data-inquiry-route]').forEach(function (link) {
+    var target = new URL(link.href);
+    if (target.origin !== location.origin) return;
+    Object.keys(campaign).forEach(function (key) { target.searchParams.set(key, campaign[key]); });
+    if (knownReferrals.has(source)) target.searchParams.set('inquiry_source', source);
+    link.href = target.href;
+  });
+
+  var route = params.get('application');
+  var defaultApplication = page.dataset.inquiryDefault || 'general';
+  var attributionCampaign = campaign.utm_campaign || (params.has('utm_campaign') ? 'other' : 'none');
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="https://wa.me/8619937378850?"], a[href="mailto:sales@taixinchang.com"]');
+    if (!link || typeof window.clarity !== 'function') return;
+    var channel = link.protocol === 'mailto:' ? 'email' : 'wa';
+    var product = products.has(link.dataset.inquiryProduct) ? link.dataset.inquiryProduct : page.dataset.inquiryProduct;
+    var application = applications.has(link.dataset.inquiryApplication) ? link.dataset.inquiryApplication : applications.has(route) ? route : defaultApplication;
+    try {
+      window.clarity('set', 'inquiry_context', [channel, product, application, source].join('|'));
+      window.clarity('set', 'inquiry_campaign', attributionCampaign);
+      if (!(channel === 'wa' && page.dataset.inquiryExistingWa === 'true')) window.clarity('event', channel + '_click');
+    } catch (_) {
+      // A tracking failure should not affect the contact link.
+    }
+  }, true);
+}());

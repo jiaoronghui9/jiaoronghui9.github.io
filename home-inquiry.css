@@ -1,0 +1,35 @@
+/* Home inquiry entries. No rules are loaded on product pages. */
+.home-inquiry-hero .hero-copy h1 { max-width: 44rem; }
+.home-inquiry-hero .hero-sub { max-width: 40rem; }
+.home-inquiry-actions { gap: 12px; margin-top: 18px; align-items: stretch; }
+.home-inquiry-actions > a { min-height: 56px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 10px 16px; text-align: center; line-height: 1.35; }
+.home-inquiry-actions > a span + span { margin-top: 3px; font-size: 0.74rem; font-weight: 500; overflow-wrap: anywhere; }
+.home-inquiry-actions .home-wa span + span { white-space: nowrap; }
+.home-application-jump { display: inline-block; margin-top: 14px; padding: 5px 0; color: #c4eaf4; text-decoration: underline; text-underline-offset: 0.2em; }
+.home-application-routes[id], .home-inquiry-contact[id], .home-application-routes .app-card[id] { scroll-margin-top: 84px; }
+.home-application-routes .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-application-routes .app-card { display: flex; flex-direction: column; }
+.home-application-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: auto; padding-top: 8px; }
+.home-application-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; font-weight: 650; min-height: 32px; }
+.home-inquiry-contact p { color: #d5e8eb; max-width: 42rem; }
+.home-inquiry-contact .home-contact-note { margin-top: 16px; font-size: 0.9rem; }
+.home-inquiry-contact .home-inquiry-actions { max-width: 40rem; }
+.home-inquiry-actions a:focus-visible, .home-application-jump:focus-visible { outline: 3px solid #a1e5f3; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .home-application-routes .app-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .home-inquiry-hero { min-height: 0; padding: 92px 0 34px; }
+  .home-inquiry-hero .hero-copy h1 { font-size: clamp(2rem, 8.2vw, 2.5rem); line-height: 1.12; }
+  .home-inquiry-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; }
+  .home-inquiry-actions > a { width: auto; min-width: 0; padding: 9px 6px; }
+  .home-inquiry-actions .home-email span + span { font-size: 0.68rem; }
+  body[data-inquiry-page="home"] .footer-links { flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+  body[data-inquiry-page="home"] .footer-logo { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 600px) {
+  .home-inquiry-hero .sourcing-panel { display: none; }
+}
