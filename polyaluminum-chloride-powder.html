@@ -39,6 +39,8 @@
 
 <link rel="stylesheet" href="buyer.css">
 <script src="buyer.js" defer></script>
+<link rel="stylesheet" href="shipment.css">
+<script src="shipment.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="pac-powder">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -77,7 +79,7 @@
         <a class="btn-primary pac-whatsapp" href="https://wa.me/8619937378850?text=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20PAC%20powder.%0AGrade%20or%20application%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20" target="_blank" rel="noopener noreferrer"><span>Quote on WhatsApp</span><span>+86 199 3737 8850</span></a>
         <a class="btn-outline pac-direct-email" data-inquiry-product="pac-powder" href="mailto:sales@taixinchang.com?subject=Quote%20request%3A%20Solid%20PAC%20powder&amp;body=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20PAC%20powder.%0AGrade%20or%20application%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20"><span>Email us</span><span>sales@taixinchang.com</span></a>
       </div>
-      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a>
+      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a> <a href="#pac-samples" class="draft-jump tx-quick">Sample photos ↓</a><a href="#shipment-tool" class="draft-jump tx-quick">Calculate bags ↓</a>
     </div>
     <figure class="inquiry-photo">
       <img src="images/pac-powder-scoop.webp" alt="Yellow polyaluminium chloride powder on an orange scoop" width="840" height="630" fetchpriority="high" decoding="async">
@@ -93,6 +95,7 @@
     
   </div>
 </section>
+<section class="tx-photos" id="pac-samples"><div class="container"><span class="section-label">Sample photographs</span><h2>Compare four PAC powder samples</h2><p>The percentages are the labels on these samples. Color varies by batch. Confirm Al₂O₃, basicity and insoluble matter on the specification before ordering.</p><div class="tx-grid"><figure><img src="images/pac-sample-20.jpg" width="1080" height="1438" alt="PAC powder sample labeled 20%" decoding="async" loading="lazy"><figcaption>20% PAC powder</figcaption><button hidden type="button" data-pick-grade="20% PAC powder">Plan 20% PAC ↓</button></figure><figure><img src="images/pac-sample-24.jpg" width="1080" height="1438" alt="PAC powder sample labeled 24%" decoding="async" loading="lazy"><figcaption>24% PAC powder</figcaption><button hidden type="button" data-pick-grade="24% PAC powder">Plan 24% PAC ↓</button></figure><figure><img src="images/pac-sample-28.jpg" width="1080" height="1438" alt="PAC powder sample labeled 28%" decoding="async" loading="lazy"><figcaption>28% PAC powder</figcaption><button hidden type="button" data-pick-grade="28% PAC powder">Plan 28% PAC ↓</button></figure><figure><img src="images/pac-sample-30.jpg" width="1438" height="1080" alt="PAC powder sample labeled 30%" decoding="async" loading="lazy"><figcaption>30% PAC powder</figcaption><button hidden type="button" data-pick-grade="30% PAC powder">Plan 30% PAC ↓</button></figure></div></div></section>
 <section class="product-reading" id="wastewater-coagulation">
   <div class="container">
     <h2>PAC powder for textile wastewater coagulation</h2>
@@ -135,6 +138,24 @@
 </section>
 
 <section class="buy-note"><div class="container"><h2>PAC price per kg, bag or metric tonne</h2><p>For a bulk purchase of polyaluminum chloride, compare the same Al₂O₃ content, basicity and insoluble matter limit. A 28% spray-dried grade and a different grade may have different specifications even when the bags look alike.</p><p>For 25 kg net bags, divide the bag price by 25 for the price per kg, or multiply by 40 for the price per tonne. Confirm whether freight is included and name the destination port.</p><p>Buying a solution instead? <a href="polyaluminum-chloride-liquid.html">Check liquid PAC specifications</a>.</p><a href="#contact">Ask for a PAC powder quote <span aria-hidden="true">↓</span></a></div></section>
+<section class="tx-panel" id="shipment-tool" data-mode="bags" aria-labelledby="plan-title">
+ <div class="container"><div><div class="tx-intro"><span class="section-label">Shipment planning</span>
+ <h2 id="plan-title">PAC powder bag calculator</h2><p>Enter metric tonnes or 25 kg bags for one shipment. Add your own ocean freight total to see the cost per packed tonne.</p></div><figure><img src="images/pac-solid-packaging.webp" width="720" height="540" alt="PAC bag printed with 25 kg net and 25.1 kg gross" decoding="async" loading="lazy"><figcaption>Use the net product weight when comparing offers. The gross weight includes the bag.</figcaption></figure></div>
+ <div class="tx-box" data-clarity-mask="true"><noscript>One metric tonne equals 40 bags at 25 kg net. <a href="#contact" class="bulk-link">Contact us for a packing check</a></noscript>
+ <div data-fields hidden><label>Grade to request (optional)<select data-plan="grade"><option value="">Enter separately in the inquiry</option><option>20% PAC powder</option><option>24% PAC powder</option><option>28% PAC powder</option><option>30% PAC powder</option></select></label><div class="tx-fields"><label>Quantity<input type="text" inputmode="decimal" autocomplete="off" data-plan="qty" aria-describedby="plan-error" maxlength="14" placeholder="10"></label>
+ <label>Unit<select data-plan="unit"><option value="mt">Tonnes (MT)</option><option value="bags">25 kg bags</option></select></label></div>
+ <label>Total ocean freight in USD (optional)<input type="text" inputmode="decimal" autocomplete="off" data-plan="fee" aria-describedby="plan-error" placeholder="Your own estimate" maxlength="14"></label>
+ <div role="status" aria-live="polite" aria-atomic="true">
+ <p id="plan-error" data-plan="error"></p>
+ <dl class="tx-results"><div><dt>25 kg bags</dt><dd data-plan="packs">—</dd></div>
+ <div><dt>Net tonnes</dt><dd data-plan="net">—</dd></div>
+ <div><dt>Freight / tonne</dt><dd data-plan="rate">—</dd></div></dl>
+ <p data-plan="notice"></p></div>
+ <button type="button" data-plan="apply" disabled>Use this quantity in my inquiry ↓</button>
+ <button type="button" data-plan="clear">Reset calculator</button>
+ <small>Planning estimate only. Freight is excluded from your message. Confirm packing and shipping costs with us before ordering.</small></div>
+ </div></div></section>
+
 <section class="packaging">
   <div class="container">
     <span class="section-label">Packaging &amp; Logistics</span>
@@ -173,7 +194,7 @@
     <legend>Prepare your message <span>· All fields optional</span></legend>
     <div class="rfq-grid">
       <label>Grade or application<input type="text" maxlength="80" autocomplete="off" data-field="Requirement"></label>
-      <label>Quantity with unit<input type="text" maxlength="32" autocomplete="off" data-field="Quantity"></label>
+      <label>Quantity with unit<input type="text" maxlength="98" autocomplete="off" data-field="Quantity"></label>
       <label>Destination port or city<input type="text" maxlength="55" autocomplete="off" data-field="Destination"></label>
     </div>
     <small>Review and send in WhatsApp or your email app. You can attach a label or data sheet there.</small>

@@ -36,7 +36,9 @@
 <script src="inquiry-journey.js?v=20261212" defer></script>
 <link rel="stylesheet" href="buyer.css">
 <script src="buyer.js" defer></script>
-<meta property="og:image" content="https://taixinchang.com/images/apam-packaging-reference.webp">
+<meta property="og:image" content="https://taixinchang.com/images/pam-bags-loaded.jpg">
+<link rel="stylesheet" href="shipment.css">
+<script src="shipment.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="bulk-pam">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -72,11 +74,11 @@
   <a class="btn-primary product-quote-wa" href="https://wa.me/8619937378850?text=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20bulk%20PAM.%0APAM%20type%20or%20grade%20code%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20" target="_blank" rel="noopener noreferrer"><span>Quote on WhatsApp</span><span>+86 199 3737 8850</span></a>
   <a class="btn-outline product-quote-email" data-inquiry-product="bulk-pam" href="mailto:sales@taixinchang.com?subject=Quote%20request%3A%20bulk%20PAM&amp;body=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20bulk%20PAM.%0APAM%20type%20or%20grade%20code%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20"><span>Email us</span><span>sales@taixinchang.com</span></a>
 </div>
-      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a>
+      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a> <a href="#shipment-tool" class="draft-jump tx-quick">Calculate bags ↓</a>
    </div>
    <figure class="product-quote-media">
-    <img src="images/apam-packaging-reference.webp" width="960" height="720" alt="Stacked bags of anionic polyacrylamide" decoding="async">
-    <figcaption>Anionic PAM in 25 kg bags. Packing is checked for each grade.</figcaption>
+    <img src="images/pam-bags-loaded.jpg" width="1440" height="1080" alt="25 kg polyacrylamide bags stacked in a truck bed" decoding="async">
+    <figcaption>PAM in 25 kg bags. Confirm the ionic type and grade code before ordering.</figcaption>
    </figure>
   </div>
 </section>
@@ -86,7 +88,25 @@
     <div class="buying-grid"><article><h3>Anionic PAM</h3><p>For clarification and settling, share the suspended solids, process and current grade. Check molecular weight and hydrolysis against the same specification.</p><a href="anionic-polyacrylamide.html">Anionic PAM specifications <span aria-hidden="true">↗</span></a></article><article><h3>Cationic PAM</h3><p>For sludge dewatering, tell us the sludge source, equipment and target cake solids. Include the current charge density if available.</p><a href="cationic-polyacrylamide.html">Cationic PAM specifications <span aria-hidden="true">↗</span></a></article><article><h3>Nonionic PAM</h3><p>For a process that specifies NPAM, send the grade code, water conditions and separation target so we can review the options.</p><a href="nonionic-polyacrylamide.html">Nonionic PAM specifications <span aria-hidden="true">↗</span></a></article></div>
     
   </div>
-</section><section class="buy-note"><div class="container"><h2>How to compare bulk PAM prices per tonne</h2><p>A 10-tonne order takes 400 bags at 25 kg net each. Multiply the quoted bag price by 40 to get the price per metric tonne. Compare the same PAM grade, shipment size and delivery terms.</p><p>For an export order from China, ask for the loading port and freight validity. If ocean freight is separate, divide it by the net tonnes shipped. If the quote already includes freight to your port, count it only once.</p><a href="#contact">Request a bulk PAM quote with freight ↓</a></div></section><section class="buying">
+</section><section class="buy-note"><div class="container"><h2>How to compare bulk PAM prices per tonne</h2><p>A 10-tonne order takes 400 bags at 25 kg net each. Multiply the quoted bag price by 40 to get the price per metric tonne. Compare the same PAM grade, shipment size and delivery terms.</p><p>For an export order from China, ask for the loading port and freight validity. If ocean freight is separate, divide it by the net tonnes shipped. If the quote already includes freight to your port, count it only once.</p><a href="#contact">Request a bulk PAM quote with freight ↓</a></div></section>
+<section class="tx-panel" id="shipment-tool" data-mode="bags" aria-labelledby="plan-title">
+ <div class="container"><div><div class="tx-intro"><span class="section-label">Shipment planning</span>
+ <h2 id="plan-title">PAM bag calculator</h2><p>Enter metric tonnes or 25 kg bags for one shipment. Add your own ocean freight total to see the cost per packed tonne.</p></div><figure><img src="images/pam-bag-label.jpg" width="1080" height="1920" alt="Bags printed POLYACRYLAMIDE and 25 kg net" decoding="async" loading="lazy"><figcaption>Check the net weight and the grade code separately. The same bag design can be used for different PAM types.</figcaption></figure></div>
+ <div class="tx-box" data-clarity-mask="true"><noscript>One metric tonne equals 40 bags at 25 kg net. <a href="#contact" class="bulk-link">Contact us for a packing check</a></noscript>
+ <div data-fields hidden><label>Grade to request (optional)<select data-plan="grade"><option value="">Enter separately in the inquiry</option><option>Anionic PAM (APAM)</option><option>Cationic PAM (CPAM)</option><option>Nonionic PAM (NPAM)</option></select></label><div class="tx-fields"><label>Quantity<input type="text" inputmode="decimal" autocomplete="off" data-plan="qty" aria-describedby="plan-error" maxlength="14" placeholder="10"></label>
+ <label>Unit<select data-plan="unit"><option value="mt">Tonnes (MT)</option><option value="bags">25 kg bags</option></select></label></div>
+ <label>Total ocean freight in USD (optional)<input type="text" inputmode="decimal" autocomplete="off" data-plan="fee" aria-describedby="plan-error" placeholder="Your own estimate" maxlength="14"></label>
+ <div role="status" aria-live="polite" aria-atomic="true">
+ <p id="plan-error" data-plan="error"></p>
+ <dl class="tx-results"><div><dt>25 kg bags</dt><dd data-plan="packs">—</dd></div>
+ <div><dt>Net tonnes</dt><dd data-plan="net">—</dd></div>
+ <div><dt>Freight / tonne</dt><dd data-plan="rate">—</dd></div></dl>
+ <p data-plan="notice"></p></div>
+ <button type="button" data-plan="apply" disabled>Use this quantity in my inquiry ↓</button>
+ <button type="button" data-plan="clear">Reset calculator</button>
+ <small>Planning estimate only. Freight is excluded from your message. Confirm packing and shipping costs with us before ordering.</small></div>
+ </div></div></section>
+<section class="buying">
   <div class="container"><span class="section-label">Before you order</span>
     <h2>From a trial sample to a repeat shipment</h2>
     <div class="buying-grid"><article><h3>Check a second source</h3><p>Send the specification you use now. We can compare proposed grades against your requirements and flag differences before a trial.</p></article><article><h3>Plan a sample review</h3><p>Tell us the sample size and trial criteria. We check availability, the technical data sheet and sample delivery costs with the supplier.</p></article><article><h3>Compare export quotes</h3><p>Specify the port, shipment size and required delivery month. Ask for the freight basis, validity and net packing weight in your quotation.</p></article></div>
@@ -99,7 +119,7 @@
     <legend>Prepare your message <span>· All fields optional</span></legend>
     <div class="rfq-grid">
       <label>PAM type or grade code<input type="text" maxlength="80" autocomplete="off" data-field="Requirement"></label>
-      <label>Quantity with unit<input type="text" maxlength="32" autocomplete="off" data-field="Quantity"></label>
+      <label>Quantity with unit<input type="text" maxlength="98" autocomplete="off" data-field="Quantity"></label>
       <label>Destination port or city<input type="text" maxlength="55" autocomplete="off" data-field="Destination"></label>
     </div>
     <small>Review and send in WhatsApp or your email app. You can attach a label or data sheet there.</small>

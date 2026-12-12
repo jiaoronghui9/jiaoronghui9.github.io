@@ -37,6 +37,8 @@
 <link rel="stylesheet" href="buyer.css">
 <script src="buyer.js" defer></script>
 <meta property="og:image" content="https://taixinchang.com/images/apam-packaging-reference.webp">
+<link rel="stylesheet" href="shipment.css">
+<script src="shipment.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="anionic-pam">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -76,7 +78,7 @@
   <a class="btn-primary product-quote-wa" href="https://wa.me/8619937378850?text=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20anionic%20PAM%20%28APAM%29.%0AGrade%20or%20current%20APAM%20code%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20" target="_blank" rel="noopener noreferrer"><span>Quote on WhatsApp</span><span>+86 199 3737 8850</span></a>
   <a class="btn-outline product-quote-email" data-inquiry-product="anionic-pam" href="mailto:sales@taixinchang.com?subject=Quote%20request%3A%20Anionic%20PAM&amp;body=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20anionic%20PAM%20%28APAM%29.%0AGrade%20or%20current%20APAM%20code%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20"><span>Email us</span><span>sales@taixinchang.com</span></a>
 </div>
-      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a>
+      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a> <a href="#shipment-tool" class="draft-jump tx-quick">Calculate bags ↓</a>
     </div>
     <figure class="product-quote-media">
       <img src="images/apam-packaging-reference.webp" alt="Stacked bags labelled anionic polyacrylamide in Chinese" width="960" height="720" decoding="async">
@@ -109,6 +111,24 @@
 </section>
 
 <section class="buy-note"><div class="container"><h2>Anionic polyacrylamide price and sample requests</h2><p>For a comparable APAM price, send a grade code or data sheet with the hydrolysis range and molecular weight. Include tonnes per shipment and the port. We can check sample availability and 25 kg packing.</p><a href="pam-bulk-supplier.html">Compare bulk PAM prices and packing <span aria-hidden="true">↗</span></a></div></section>
+<section class="tx-panel" id="shipment-tool" data-mode="bags" aria-labelledby="plan-title">
+ <div class="container"><div><div class="tx-intro"><span class="section-label">Shipment planning</span>
+ <h2 id="plan-title">APAM bag calculator</h2><p>Enter metric tonnes or 25 kg bags for one shipment. Add your own ocean freight total to see the cost per packed tonne.</p></div><figure><img src="images/pam-bags-loaded.jpg" width="1440" height="1080" alt="Bags marked polyacrylamide stacked in a truck bed" decoding="async" loading="lazy"><figcaption>PAM packing example. Check the ionic type and grade against your specification.</figcaption></figure></div>
+ <div class="tx-box" data-clarity-mask="true"><noscript>One metric tonne equals 40 bags at 25 kg net. <a href="#contact" class="bulk-link">Contact us for a packing check</a></noscript>
+ <div data-fields hidden><div class="tx-fields"><label>Quantity<input type="text" inputmode="decimal" autocomplete="off" data-plan="qty" aria-describedby="plan-error" maxlength="14" placeholder="10"></label>
+ <label>Unit<select data-plan="unit"><option value="mt">Tonnes (MT)</option><option value="bags">25 kg bags</option></select></label></div>
+ <label>Total ocean freight in USD (optional)<input type="text" inputmode="decimal" autocomplete="off" data-plan="fee" aria-describedby="plan-error" placeholder="Your own estimate" maxlength="14"></label>
+ <div role="status" aria-live="polite" aria-atomic="true">
+ <p id="plan-error" data-plan="error"></p>
+ <dl class="tx-results"><div><dt>25 kg bags</dt><dd data-plan="packs">—</dd></div>
+ <div><dt>Net tonnes</dt><dd data-plan="net">—</dd></div>
+ <div><dt>Freight / tonne</dt><dd data-plan="rate">—</dd></div></dl>
+ <p data-plan="notice"></p></div>
+ <button type="button" data-plan="apply" disabled>Use this quantity in my inquiry ↓</button>
+ <button type="button" data-plan="clear">Reset calculator</button>
+ <small>Planning estimate only. Freight is excluded from your message. Confirm packing and shipping costs with us before ordering.</small></div>
+ </div></div></section>
+
 
 <section class="faq">
   <div class="container">
@@ -132,7 +152,7 @@
     <legend>Prepare your message <span>· All fields optional</span></legend>
     <div class="rfq-grid">
       <label>Grade or current APAM code<input type="text" maxlength="80" autocomplete="off" data-field="Requirement"></label>
-      <label>Quantity with unit<input type="text" maxlength="32" autocomplete="off" data-field="Quantity"></label>
+      <label>Quantity with unit<input type="text" maxlength="98" autocomplete="off" data-field="Quantity"></label>
       <label>Destination port or city<input type="text" maxlength="55" autocomplete="off" data-field="Destination"></label>
     </div>
     <small>Review and send in WhatsApp or your email app. You can attach a label or data sheet there.</small>
