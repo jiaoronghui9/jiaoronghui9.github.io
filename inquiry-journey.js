@@ -12,12 +12,12 @@
   ]);
   var allowed = {
     utm_medium: ['social', 'organic_social', 'paid_social', 'organic', 'referral', 'email', 'cpc'],
-    utm_campaign: ['pac-quote-202612', 'pac_powder_quote_202612', 'dec2026_product_videos', 'activated_carbon_forms', 'water_treatment_pam', 'water_treatment_chemicals', 'site_inquiry_202612'],
-    utm_content: ['product_post', 'company_profile', 'pac_powder_post', 'pellet_crushed', 'honeycomb', 'pam', 'home_quote']
+    utm_campaign: ['pac-quote-202612', 'pac_powder_quote_202612', 'dec2026_product_videos', 'activated_carbon_forms', 'water_treatment_pam', 'water_treatment_chemicals', 'site_inquiry_202612', 'buyer_guides'],
+    utm_content: ['product_post', 'company_profile', 'pac_powder_post', 'pellet_crushed', 'honeycomb', 'pam', 'home_quote', 'bulk_pam', 'pellet', 'pac_28', 'granular_carbon']
   };
-  var applications = new Set(['wastewater-coagulation', 'sludge-dewatering', 'filter-media-replacement']);
+  var applications = new Set(['wastewater-coagulation', 'sludge-dewatering', 'filter-media-replacement', 'industrial-pac', 'drinking-water', 'distributor']);
   var products = new Set([
-    'water-treatment', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon',
+    'water-treatment', 'activated-carbon', 'bulk-pam', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon',
     'anionic-pam', 'nonionic-pam', 'pac-liquid', 'pac', 'pac-pam',
     'pfs', 'pafc', 'sodium-acetate', 'sodium-acetate-trihydrate',
     'briquetted-carbon', 'powdered-carbon', 'sodium-hypochlorite'
@@ -72,6 +72,8 @@
   }
 
   var attributedPaths = new Set([
+    '/', '/index.html', '/pam-bulk-supplier.html', '/honeycomb-activated-carbon.html',
+    '/pellet-activated-carbon.html', '/polyaluminum-chloride-powder.html', '/cationic-polyacrylamide.html',
     '/coal-based-activated-carbon.html', '/anionic-polyacrylamide.html',
     '/nonionic-polyacrylamide.html', '/polyaluminum-chloride-liquid.html',
     '/pac-dosage-calculation.html', '/pac-vs-pam-flocculant-selection.html',
@@ -92,9 +94,18 @@
     link.href = target.href;
   });
 
-  var route = params.get('application');
-  var defaultApplication = page.dataset.inquiryDefault || 'general';
   var attributionCampaign = campaign.utm_campaign || (params.has('utm_campaign') ? 'other' : 'none');
+  var route = params.get('application');
+  var defaultApplication = 'general';
+  // Keep historical PAC reports and the cross-site attribution on one campaign list.
+  if (page.dataset.inquiryProduct === 'pac-powder' && typeof window.clarity === 'function') {
+    try {
+      window.clarity('set', 'utm_source', campaign.utm_source || 'untagged');
+      window.clarity('set', 'utm_campaign', attributionCampaign);
+      window.clarity('set', 'landing_product', 'pac-powder');
+      window.clarity('event', 'page_view');
+    } catch (_) {}
+  }
 
   if (page.dataset.inquiryPage === 'home') {
     var applicationEvents = {
@@ -107,7 +118,7 @@
       var link = event.target.closest('a[data-inquiry-route]');
       if (!link || typeof window.clarity !== 'function') return;
       var application = link.dataset.inquiryRoute;
-      if (!applications.has(application)) return;
+      if (!Object.prototype.hasOwnProperty.call(applicationEvents, application)) return;
       var entry = applicationEvents[application];
       try {
         window.clarity('set', 'application_context', [entry.product, application, source].join('|'));
@@ -129,8 +140,11 @@
     try {
       window.clarity('set', 'inquiry_context', [channel, product, application, source].join('|'));
       window.clarity('set', 'inquiry_campaign', attributionCampaign);
+      window.clarity('set', 'inquiry_content', campaign.utm_content || 'none');
+      window.clarity('set', 'inquiry_placement', link.closest('.contact') ? 'contact' :
+        link.classList.contains('wa-float') ? 'floating' : link.closest('.hero, .page-hero') ? 'hero' : 'page');
       if (guide) window.clarity('set', 'inquiry_guide', guide);
-      if (!(channel === 'wa' && page.dataset.inquiryExistingWa === 'true')) window.clarity('event', channel + '_click');
+      window.clarity('event', channel + '_click');
     } catch (_) {
       // A tracking failure should not affect the contact link.
     }
