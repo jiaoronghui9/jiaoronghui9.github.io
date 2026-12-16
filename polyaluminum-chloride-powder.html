@@ -41,6 +41,8 @@
 <script src="buyer.js" defer></script>
 <link rel="stylesheet" href="shipment.css">
 <script src="shipment.js" defer></script>
+<link rel="stylesheet" href="pac-planning.css">
+<script src="pac-planning.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="pac-powder">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -79,7 +81,7 @@
         <a class="btn-primary pac-whatsapp" href="https://wa.me/8619937378850?text=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20PAC%20powder.%0AGrade%20or%20application%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20" target="_blank" rel="noopener noreferrer"><span>Quote on WhatsApp</span><span>+86 199 3737 8850</span></a>
         <a class="btn-outline pac-direct-email" data-inquiry-product="pac-powder" href="mailto:sales@taixinchang.com?subject=Quote%20request%3A%20Solid%20PAC%20powder&amp;body=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20PAC%20powder.%0AGrade%20or%20application%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20"><span>Email us</span><span>sales@taixinchang.com</span></a>
       </div>
-      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a> <a href="#pac-samples" class="draft-jump tx-quick">Sample photos ↓</a><a href="#shipment-tool" class="draft-jump tx-quick">Calculate bags ↓</a>
+      <a class="draft-jump" href="#contact">Add quantity &amp; port ↓</a> <a href="#pac-samples" class="draft-jump tx-quick">Sample photos ↓</a><a href="#shipment-tool" class="draft-jump tx-quick">Calculate bags ↓</a> <a href="#compare-pac-prices" class="draft-jump tx-quick">Compare quotes ↓</a>
     </div>
     <figure class="inquiry-photo">
       <img src="images/pac-powder-scoop.webp" alt="Yellow polyaluminium chloride powder on an orange scoop" width="840" height="630" fetchpriority="high" decoding="async">
@@ -137,10 +139,67 @@
   </div>
 </section>
 
-<section class="buy-note"><div class="container"><h2>PAC price per kg, bag or metric tonne</h2><p>For a bulk purchase of polyaluminum chloride, compare the same Al₂O₃ content, basicity and insoluble matter limit. A 28% spray-dried grade and a different grade may have different specifications even when the bags look alike.</p><p>For 25 kg net bags, divide the bag price by 25 for the price per kg, or multiply by 40 for the price per tonne. Confirm whether freight is included and name the destination port.</p><p>Buying a solution instead? <a href="polyaluminum-chloride-liquid.html">Check liquid PAC specifications</a>.</p><a href="#contact">Ask for a PAC powder quote <span aria-hidden="true">↓</span></a></div></section>
+<section class="buy-note" id="compare-pac-prices" tabindex="-1" aria-labelledby="price-title">
+  <div class="container pac-comparison">
+    <div>
+      <h2 id="price-title">PAC price per kg, bag or metric tonne</h2>
+      <p>For 25 kg net bags, divide the bag price by 25 for the price per kg. Multiply it by 40 for the price per tonne.</p>
+      <p>Match Al₂O₃, basicity and insoluble matter limits. Compare the same quantity, freight terms and port.</p>
+      <p>Buying a solution? <a href="polyaluminum-chloride-liquid.html">Check liquid PAC specifications</a>.</p>
+      <a href="#contact">Ask for a PAC powder quote ↓</a>
+    </div>
+    <div class="tx-box pac-tool" id="pac-price-tool" data-clarity-mask="true" hidden>
+      <h3>Convert a supplier quote</h3>
+      <p>Use one currency and the same freight terms.</p>
+      <div class="tx-fields">
+        <label>Quoted price<input type="text" inputmode="decimal" autocomplete="off" id="pac-price" aria-describedby="price-help price-error" placeholder="Your price"></label>
+        <label>Price per<select id="pac-unit"><option value="bag">25 kg bag</option><option value="kg">Kilogram</option><option value="mt">Metric tonne</option></select></label>
+      </div>
+      <div role="status" aria-atomic="true">
+        <p class="pac-error" id="price-error"></p>
+        <dl class="tx-results">
+          <div><dt>Per kg</dt><dd data-price="kg">—</dd></div>
+          <div><dt>Per 25 kg bag</dt><dd data-price="bag">—</dd></div>
+          <div><dt>Per tonne</dt><dd data-price="mt">—</dd></div>
+        </dl>
+      </div>
+      <small id="price-help">Use a decimal point and omit currency symbols and thousands separators. Your price stays on this page and is excluded from the inquiry.</small>
+      <button type="button" id="price-reset">Clear price</button>
+    </div>
+  </div>
+  <div class="container">
+    <details id="pac-consumption" class="pac-dose">
+      <summary>Estimate powder bags from dose and flow</summary>
+      <p>Enter a tested dose for the powder as supplied. Liquid PAC and doses expressed as Al₂O₃ need a separate calculation.</p>
+      <p><strong>kg/day = powder dose (mg/L) × flow (m³/day) ÷ 1,000</strong>. Multiply by days, divide by 25 kg and round up.</p>
+      <div class="tx-box pac-tool" id="powder-estimate" data-clarity-mask="true" hidden>
+        <div class="pac-inputs">
+          <label>Tested powder dose (mg/L)<input id="powder-dose" type="text" inputmode="decimal" autocomplete="off" aria-describedby="dose-note dose-error"></label>
+          <label>Water flow (m³/day)<input id="powder-flow" type="text" inputmode="decimal" autocomplete="off" aria-describedby="dose-note dose-error"></label>
+          <label>Operating days<input id="powder-days" type="text" inputmode="numeric" autocomplete="off" aria-describedby="dose-note dose-error"></label>
+        </div>
+        <small id="dose-note">Use a decimal point, no commas and whole days.</small>
+        <div role="status" aria-atomic="true">
+          <p class="pac-error" id="dose-error"></p>
+          <dl class="tx-results">
+            <div><dt>kg / day</dt><dd data-dose="daily">—</dd></div>
+            <div><dt>Total kg</dt><dd data-dose="period">—</dd></div>
+            <div><dt>Full 25 kg bags</dt><dd data-dose="bags">—</dd></div>
+          </dl>
+          <p id="dose-rounding"></p>
+        </div>
+        <button type="button" id="dose-apply" disabled>Use bags in calculator ↓</button>
+        <button type="button" id="dose-reset">Clear estimate</button>
+        <small>Only the bag count goes to the packing calculator. Review the quantity before adding it to your inquiry.</small>
+      </div>
+      <a href="pac-dosage-calculation.html">See the calculation and worked example ↗</a>
+    </details>
+  </div>
+</section>
 <section class="tx-panel" id="shipment-tool" data-mode="bags" aria-labelledby="plan-title">
  <div class="container"><div><div class="tx-intro"><span class="section-label">Shipment planning</span>
- <h2 id="plan-title">PAC powder bag calculator</h2><p>Enter metric tonnes or 25 kg bags for one shipment. Add your own ocean freight total to see the cost per packed tonne.</p></div><figure><img src="images/pac-solid-packaging.webp" width="720" height="540" alt="PAC bag printed with 25 kg net and 25.1 kg gross" decoding="async" loading="lazy"><figcaption>Use the net product weight when comparing offers. The gross weight includes the bag.</figcaption></figure></div>
+ <h2 id="plan-title">PAC powder bag calculator</h2><p>Enter metric tonnes or 25 kg bags for one shipment. Add your own ocean freight total to see the cost per packed tonne.</p>
+    <div class="pac-options"><a class="bulk-link" href="#pac-consumption">Use dose and flow ↑</a><a class="bulk-link" href="#compare-pac-prices">Compare unit prices ↑</a></div></div><figure><img src="images/pac-solid-packaging.webp" width="720" height="540" alt="PAC bag printed with 25 kg net and 25.1 kg gross" decoding="async" loading="lazy"><figcaption>Use the net product weight when comparing offers. The gross weight includes the bag.</figcaption></figure></div>
  <div class="tx-box" data-clarity-mask="true"><noscript>One metric tonne equals 40 bags at 25 kg net. <a href="#contact" class="bulk-link">Contact us for a packing check</a></noscript>
  <div data-fields hidden><label>Grade to request (optional)<select data-plan="grade"><option value="">Enter separately in the inquiry</option><option>20% PAC powder</option><option>24% PAC powder</option><option>28% PAC powder</option><option>30% PAC powder</option></select></label><div class="tx-fields"><label>Quantity<input type="text" inputmode="decimal" autocomplete="off" data-plan="qty" aria-describedby="plan-error" maxlength="14" placeholder="10"></label>
  <label>Unit<select data-plan="unit"><option value="mt">Tonnes (MT)</option><option value="bags">25 kg bags</option></select></label></div>

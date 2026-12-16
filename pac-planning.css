@@ -1,0 +1,28 @@
+/* Solid PAC only. Keep the price and powder estimates separate from the inquiry. */
+.pac-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 42px; }
+.pac-comparison h3 { font-size: 1.4rem; margin-bottom: 10px; }
+.pac-comparison p a { padding: 0; }
+.pac-dose { border-top: 1px solid #b2d2d8; margin-top: 20px; padding-top: 6px; scroll-margin-top: 8px; }
+.pac-dose > summary { color: #075a6b; cursor: pointer; font-weight: 650; padding: 14px 0; }
+.pac-dose > p { max-width: 86ch; }
+.pac-tool[hidden], .pac-tool p:empty { display: none; }
+.pac-tool small { display: block; font-size: .85rem; }
+.pac-inputs { display: grid; grid-template-columns: 1.15fr 1fr .8fr; gap: 12px; }
+.pac-inputs label { display: flex; flex-direction: column; justify-content: end; }
+.pac-tool .tx-results { margin: 14px 0; }
+.pac-tool button { display: inline-block; padding: 8px 12px; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; color: #09536a; min-height: 44px; margin: 6px 0 0; background: transparent; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.pac-tool #dose-apply { color: white; background: #0e4d64; border-radius: 5px; text-decoration: none; }
+.pac-tool #dose-apply:disabled { color: #456071; background: #e2ebef; cursor: default; }
+.pac-tool .pac-error { color: #983315; font-size: .92rem; font-weight: 600; margin: 5px 0; }
+.pac-tool :focus-visible, .pac-dose summary:focus-visible { outline: 3px solid #00758a; outline-offset: 2px; }
+#shipment-tool { scroll-margin-top: 0; }
+.tx-intro .pac-options { display: flex; flex-wrap: wrap; gap: 0 18px; }
+@media (max-width: 820px) {
+  .pac-comparison { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pac-inputs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pac-tool .tx-results dd { font-size: 1.1rem; }
+  .pac-tool .tx-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); }
+  .pac-dose .pac-tool { padding: 14px; }
+  .pac-dose .tx-results { margin: 10px 0 6px; }
+  .pac-tool #dose-reset { padding-inline: 6px; }
+}

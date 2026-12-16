@@ -10,6 +10,14 @@
   const port = rfq.querySelector('[data-field="Destination"]');
   const blocks = box.dataset.mode === 'blocks';
   const grade = get('grade');
+  // A chosen sample must never silently replace a requirement typed by the buyer.
+  const replace = document.createElement('button');
+  replace.type = 'button';
+  replace.dataset.plan = 'replace';
+  replace.textContent = 'Use selected grade instead · update quantity ↓';
+  replace.hidden = true;
+  replace.style.margin = '8px 0';
+  if (grade) use.after(replace);
   const num = new Intl.NumberFormat('en-US', {maximumFractionDigits:3});
   const usd = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
   function read(el, places) {
@@ -40,20 +48,25 @@
     get('rate').textContent = valid && priceOK && freight !== null ? '$' + usd.format(freight / net) : '—';
     const rounded = valid && ((isMT && net !== count) || (unit.value === 'pieces' && net !== count));
     get('notice').textContent = rounded ? 'Rounded up to full ' + (blocks ? 'cartons.' : 'bags.') + ' Your inquiry will show both requested and packed quantities.' : '';
-    use.textContent = grade && grade.value ? (spec.value.trim() || draft.value.trim() ? 'Replace inquiry grade and quantity ↓' : 'Use this grade and quantity ↓') : draft.value.trim() ? 'Update inquiry quantity ↓' : 'Use this quantity in my inquiry ↓';
+    const conflict = grade && grade.value && spec.value.trim() && spec.value.trim() !== grade.value;
+    replace.hidden = !conflict;
+    replace.disabled = use.disabled;
+    use.textContent = conflict ? 'Keep my requirement · update quantity ↓' :
+      grade && grade.value ? (draft.value.trim() ? 'Update grade and quantity ↓' : 'Use this grade and quantity ↓') :
+      draft.value.trim() ? 'Update inquiry quantity ↓' : 'Use this quantity in my inquiry ↓';
     return {packs, net, count, rounded};
   }
   function track(key) {
     try { if (typeof window.clarity === 'function') window.clarity('event', key); } catch (_) {}
   }
-  function useQuantity() {
+  function useQuantity(overwrite) {
     const v = show();
     if (use.disabled) return;
     const value = blocks ? v.net + ' pcs (' + v.packs + ' x 18)' : v.net + ' MT (' + v.packs + ' x 25 kg)';
     draft.value = v.rounded ? (blocks ?
       v.count + ' pcs requested (full cartons: ' + v.packs + ' x 18 = ' + v.net + ' pcs)' :
       v.count + ' MT requested (full bags: ' + v.packs + ' x 25 kg = ' + v.net + ' MT)') : value;
-    if (grade && grade.value) spec.value = grade.value;
+    if (grade && grade.value && (!spec.value.trim() || overwrite)) spec.value = grade.value;
     draft.dispatchEvent(new Event('input', {bubbles:true}));
     show();
     track('packing_quantity_applied');
@@ -64,7 +77,10 @@
   box.addEventListener('input', show);
   draft.addEventListener('input', show);
   unit.addEventListener('change', show);
-  use.addEventListener('click', useQuantity);
+  spec.addEventListener('input', show);
+  if (grade) grade.addEventListener('change', show);
+  use.addEventListener('click', () => useQuantity(false));
+  replace.addEventListener('click', () => useQuantity(true));
   get('clear').addEventListener('click', function () {
     qty.value = ''; fee.value = ''; unit.selectedIndex = 0;
     if (grade) grade.selectedIndex = 0;
@@ -74,6 +90,7 @@
     button.hidden = false;
     button.addEventListener('click', function () {
       grade.value = button.dataset.pickGrade;
+      show();
       qty.focus({preventScroll:true});
       box.scrollIntoView({block:'start'});
     });

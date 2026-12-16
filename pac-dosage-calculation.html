@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="buyer.css">
 <script src="buyer.js" defer></script>
 <link rel="stylesheet" href="shipment.css">
+<link rel="stylesheet" href="buyer-guides.css">
 </head>
 <body data-inquiry-page="guide" data-inquiry-guide="pac-dosage" data-inquiry-product="pac">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -48,12 +49,16 @@
 </nav>
 <main id="main-content">
 
-<section class="specs" style="padding-top: 60px;">
+<section class="specs buyer-guide">
   <div class="container">
     <span class="section-label">Technical Guide</span>
     <h1>PAC dosage calculation: mg/L to kg per day</h1>
-    <p style="max-width: 760px; color: var(--text);">A PAC consumption estimate requires two inputs: a dose established through testing and the volume of water treated. The calculation below converts those inputs into a planning estimate. It does not determine the correct dose for a particular water source.</p>
-    <p><a class="text-link" href="#guide-inquiry">Jump to quote options</a></p>
+    <p class="guide-lead">Use your tested dose and daily water flow to estimate purchasing quantities. For PAC powder, enter a dose based on the commercial product as supplied. The calculator estimates consumption only.</p>
+    <div class="guide-steps" role="group" aria-label="Product and quote options">
+      <a href="polyaluminum-chloride-powder.html#pac-consumption" data-inquiry-guide-link>Calculate powder bags ↗</a>
+      <a href="polyaluminum-chloride-liquid.html" data-inquiry-guide-link>Check liquid PAC ↗</a>
+      <a href="#guide-inquiry">Quote options ↓</a>
+    </div>
     <h2>Step 1 — establish a dose through jar testing</h2>
     <p>There is no universal PAC dosage. Raw-water turbidity, suspended solids, pH, temperature, organic matter, mixing and clarification conditions all affect performance. Test representative water samples across a suitable dose range, compare the treated-water results and confirm that the selected dose is repeatable under operating conditions. Do not use an example dose from another plant as a purchase specification.</p>
     <h2>Step 2 — convert dose and flow into daily consumption</h2>
@@ -61,14 +66,15 @@
     <p><strong>Daily PAC (kg/day) = dose (mg/L) × flow (m³/day) ÷ 1,000</strong></p>
     <p>This relationship follows from the unit conversion between milligrams per litre and kilograms per cubic metre.</p>
     <h2>Worked example</h2>
-    <p>If a plant treats 10,000 m³/day and the jar test supports a PAC dose of 30 mg/L:</p>
+    <p>This example uses a tested dose of 30 mg/L as supplied powder and a flow of 10,000 m³/day. Your plant needs its own test results.</p>
     <p><strong>30 × 10,000 ÷ 1,000 = 300 kg/day</strong></p>
     <p>For a 30-day operating month at the same flow and dose, the estimate is 9,000 kg, or <strong>9 metric tonnes</strong>. Actual consumption will change if flow, raw-water quality, dose or operating days change.</p>
     <h2>Step 3 — estimate how many 25 kg bags to order</h2>
     <p>For the example above, if the dose is expressed as the commercial powder supplied, 9,000 kg ÷ 25 kg per bag gives <strong>360 bags per month</strong>. A dose stated on an active ingredient basis must first be converted to the actual product basis.</p>
-    <p>Use the measured or validated dose, expected daily flow and operating days to estimate monthly consumption. Add any stock buffer only after considering lead time, storage capacity, product shelf life and seasonal changes in raw-water quality. Do not use an unverified online price as a current quotation; obtain a product- and destination-specific offer.</p>
+    <p>Before adding a stock buffer, check lead time, storage capacity, product shelf life and seasonal changes. For a current quote, share the grade, quantity and delivery port.</p>
     <div class="product-compare-links" role="group" aria-label="PAC product forms">
-      <a href="polyaluminum-chloride-powder.html" data-inquiry-guide-link>Compare bulk PAC powder grades</a>
+      <a href="polyaluminum-chloride-powder.html#pac-consumption" data-inquiry-guide-link>Estimate bags from your tested dose</a>
+      <a href="polyaluminum-chloride-powder.html#pac-orders" data-inquiry-guide-link>Compare bulk PAC powder grades</a>
       <a href="polyaluminum-chloride-powder.html#shipment-tool" data-inquiry-guide-link>Calculate 25 kg bags and freight per tonne</a>
       <a href="polyaluminum-chloride-liquid.html" data-inquiry-guide-link>View liquid PAC</a>
     </div>

@@ -1,0 +1,21 @@
+/* Buyer guides: leave the fixed header clear, including when opening a fragment. */
+.buyer-guide { padding: 100px 0 56px; }
+.buyer-guide > .container { max-width: 980px; }
+.buyer-guide h1 { margin: 0 0 16px; max-width: 25ch; line-height: 1.15; }
+.buyer-guide .section-label { color: #126076; margin-bottom: 12px; }
+.buyer-guide h2 { font-size: clamp(1.44rem, 3vw, 2rem); margin: 32px 0 12px; }
+.buyer-guide p, .buyer-guide li { color: #365669; max-width: 76ch; line-height: 1.68; }
+.buyer-guide p.guide-lead { color: #203f51; font-size: 1.06rem; }
+.buyer-guide ul { padding-left: 1.4rem; }
+.buyer-guide li { margin-bottom: 6px; }
+.buyer-guide p a, .guide-steps a { color: #005b70; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.guide-steps { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 8px 16px; background: #edf6f8; border-left: 3px solid #14778a; }
+.guide-steps a { display: inline-flex; min-height: 44px; align-items: center; font-size: .95rem; }
+.buyer-guide a:focus-visible { outline: 3px solid #00778b; outline-offset: 3px; }
+.buyer-guide .product-compare-links a { min-height: 44px; }
+@media (max-width: 540px) {
+  .buyer-guide { padding: 90px 0 36px; }
+  .buyer-guide p.guide-lead { font-size: 1rem; }
+  .guide-steps { display: grid; grid-template-columns: minmax(0, 1fr); padding: 4px 14px; }
+  .guide-steps a + a { border-top: 1px solid #cadfe4; }
+}
