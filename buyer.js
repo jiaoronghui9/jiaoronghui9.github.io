@@ -25,3 +25,87 @@
   window.addEventListener('pageshow', refresh);
   panel.hidden = false;
 }());
+
+// Webmail fallback. Read the current mailto draft only when the buyer asks.
+(function () {
+  if (typeof document.createElement('dialog').showModal !== 'function') return;
+  const address = 'sales@taixinchang.com';
+  function add(parent, tag, text) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function show(link, trigger) {
+    const url = new URL(link.href);
+    if (url.protocol !== 'mailto:' || url.pathname !== address) return;
+    const panel = document.createElement('dialog');
+    panel.className = 'webmail-dialog';
+    panel.setAttribute('aria-labelledby', 'webmail-title');
+    panel.setAttribute('aria-describedby', 'webmail-help');
+    panel.setAttribute('data-clarity-mask', 'true');
+    const header = add(panel, 'div');
+    add(header, 'h2', 'Use webmail').id = 'webmail-title';
+    const close = add(header, 'button', 'Close');
+    close.type = 'button';
+    close.autofocus = true;
+    close.addEventListener('click', () => panel.close());
+    add(panel, 'p', 'Copy each field into a new email. Review and send it in your mail service.').id = 'webmail-help';
+    const fields = [
+      ['To', address, 'address'],
+      ['Subject', url.searchParams.get('subject'), 'subject'],
+      ['Message', url.searchParams.get('body'), 'message']
+    ];
+    let action = 0;
+    for (const [label, value, name] of fields) {
+      if (!value) continue;
+      const row = add(panel, 'section');
+      const key = 'webmail-' + name;
+      add(row, 'label', label).htmlFor = key;
+      const button = add(row, 'button', 'Copy ' + name);
+      button.type = 'button';
+      const input = add(row, 'textarea');
+      input.id = key;
+      input.value = value;
+      input.rows = name === 'message' ? 7 : name === 'subject' ? 2 : 1;
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.readOnly = true;
+      button.addEventListener('click', async () => {
+        const id = ++action;
+        note.textContent = '';
+        try {
+          await navigator.clipboard.writeText(input.value);
+          if (id === action && panel.open) note.textContent = label + ' copied. Nothing has been sent.';
+        } catch (_) {
+          if (id !== action || !panel.open) return;
+          input.focus();
+          input.select();
+          note.textContent = 'Copy the selected text manually. Nothing has been sent.';
+        }
+      });
+    }
+    const note = add(panel, 'p', 'Nothing has been sent.');
+    note.setAttribute('role', 'status');
+    panel.addEventListener('close', () => {
+      panel.remove();
+      trigger.focus({preventScroll:true});
+    }, {once:true});
+    document.body.append(panel);
+    panel.showModal();
+  }
+  document.querySelectorAll('main a[href^="mailto:sales@taixinchang.com?"]').forEach(link => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'webmail-open';
+    button.textContent = 'Use webmail';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => show(link, button));
+    // Keep the first screen intact. Offer a fallback there after a mailto click.
+    if (link.closest('.hero, .page-hero')) {
+      button.hidden = true;
+      link.addEventListener('click', () => { button.hidden = false; });
+    }
+    link.parentElement.after(button);
+  });
+}());
