@@ -20,7 +20,7 @@
     'water-treatment', 'activated-carbon', 'bulk-pam', 'pac-powder', 'cationic-pam', 'crushed-carbon', 'pellet-carbon', 'honeycomb-carbon',
     'anionic-pam', 'nonionic-pam', 'pac-liquid', 'pac', 'pac-pam',
     'pfs', 'pafc', 'sodium-acetate', 'sodium-acetate-trihydrate',
-    'briquetted-carbon', 'powdered-carbon', 'sodium-hypochlorite'
+    'briquetted-carbon', 'powdered-carbon', 'coconut-carbon', 'sodium-hypochlorite'
   ]);
   var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection', 'sodium-acetate-cost']);
 
@@ -81,7 +81,7 @@
     '/sodium-acetate.html', '/sodium-acetate-trihydrate.html',
     '/sodium-acetate-carbon-source-cost.html', '/sodium-hypochlorite.html',
     '/crushed-coal-activated-carbon.html', '/briquetted-coal-activated-carbon.html',
-    '/powdered-coal-activated-carbon.html'
+    '/powdered-coal-activated-carbon.html', '/coconut-shell-activated-carbon.html'
   ]);
   document.querySelectorAll('a[href]').forEach(function (link) {
     if (link.origin !== location.origin || link.getAttribute('href').charAt(0) === '#' ||
