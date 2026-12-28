@@ -29,18 +29,41 @@
   ]
 }
 </script>
+<script>
+// Decide the navigation layout before the first stylesheet can paint.
+(function () {
+  const html = document.documentElement;
+  html.classList.replace('no-js', 'js');
+  html.classList.add('bulk-pending');
+  // Don't cover the caption before the shared collision observer attaches.
+  document.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => html.classList.remove('bulk-pending'));
+  }, {once:true});
+  window.addEventListener('error', function (e) {
+    const el = e.target;
+    if (!el || !el.getAttribute) return;
+    if (el.tagName === 'SCRIPT' && el.getAttribute('src') === 'site.js') {
+      html.classList.replace('js', 'no-js');
+    }
+    if (el.tagName === 'IMG' && el.hasAttribute('data-bulk-hero')) {
+      const sources = el.parentElement.querySelectorAll('source');
+      if (sources.length) sources.forEach(source => source.remove());
+    }
+  }, true);
+}());
+</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="product-direct-quote.css">
 <script src="site.js" defer></script>
-<script src="analytics.js" defer></script>
-<script src="inquiry-journey.js?v=20261212" defer></script>
+<script src="pam-bulk-track.js" defer></script>
 <link rel="stylesheet" href="buyer.css">
-<script src="buyer.js" defer></script>
+<script src="pam-bulk-buyer.js" defer></script>
 <meta property="og:image" content="https://taixinchang.com/images/pam-bags-loaded.jpg">
 <link rel="stylesheet" href="shipment.css">
 <script src="shipment.js" defer></script>
 <style>
 /* Page-local layout and export request controls */
+.bulk-pending .wa-float{visibility:hidden}
 #pam-export [hidden],#contact [hidden]{display:none}
 .page-hero .lead{max-width:39rem;line-height:1.5}
 .product-quote-hero h1{font-size:clamp(2.1rem,3.9vw,3.4rem);line-height:1.11}
@@ -175,7 +198,12 @@ main h2{font-size:clamp(1.72rem,3vw,2.18rem);line-height:1.18}
       </div>
    </div>
    <figure class="product-quote-media">
-    <img src="images/pam-bags-loaded.jpg" width="1440" height="1080" alt="25 kg polyacrylamide bags stacked in a truck bed" decoding="async">
+    <picture>
+      <source type="image/webp"
+        srcset="images/bulk-pam-truck-480.webp 480w, images/bulk-pam-truck-720.webp 720w, images/bulk-pam-truck-960.webp 960w, images/bulk-pam-truck-1296.webp 1296w"
+        sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 899px) 432px, (max-width: 1179px) calc(40vw - 38px), 432px">
+      <img src="images/pam-bags-loaded.jpg" width="1440" height="1080" alt="25 kg polyacrylamide bags stacked in a truck bed" decoding="async" data-bulk-hero fetchpriority="high" loading="eager">
+    </picture>
     <figcaption>PAM in 25 kg bags. Confirm the ionic type and grade code before ordering.</figcaption>
    </figure>
   </div>
