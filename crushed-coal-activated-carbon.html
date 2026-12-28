@@ -159,6 +159,8 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
  .carbon-gallery .media-frame{width:100%}
 }
 </style>
+<link rel="stylesheet" href="carbon-buying.css">
+<script src="carbon-buying.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="crushed-carbon">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -214,7 +216,19 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
         <p>For an 8×30 or 12×40 mesh GAC quote, include the sieve limits, moisture limit and required adsorption tests. Add net tonnes per delivery and your port so we can check the grade, bag size and freight from China.</p>
         <p>If you know the refill weight, use it directly. Otherwise multiply the carbon bed volume by the supplier’s confirmed loading mass per cubic metre for that bed condition. Exclude support layers and empty space.</p>
         <div class="product-compare-links"><a href="#contact">Get a GAC quote ↓</a>
-          <a href="#gac-specs">View mesh options ↓</a></div>
+          <a href="#gac-specs">View mesh options ↓</a> <a class="tx-check-jump" href="#gac-sieve-report">Compare 8×30 and 12×40 ↓</a></div>
+        <details id="gac-filter-size" class="tx-bed tx-box" data-clarity-mask="true" hidden>
+          <summary>Only know the filter diameter and bed depth?</summary>
+          <p class="tx-hint">For identical, upright round filters with straight sides, measure the inside diameter and the carbon layer only. Exclude support gravel and free space.</p>
+          <div class="tx-dims">
+            <label>Inside diameter (m)<input type="text" id="bed-diameter" inputmode="decimal" maxlength="16" autocomplete="off" aria-describedby="bed-result"></label>
+            <label>Carbon depth (m)<input type="text" id="bed-depth" inputmode="decimal" maxlength="16" autocomplete="off" aria-describedby="bed-result"></label>
+            <label>Identical filters<input type="text" id="bed-count" inputmode="numeric" maxlength="9" autocomplete="off" aria-describedby="bed-result"></label>
+          </div>
+          <output id="bed-result" for="bed-diameter bed-depth bed-count" aria-live="polite"></output>
+          <button type="button" class="tx-volume-apply" disabled>Use this bed volume →</button>
+          <p class="tx-hint">Volume = π × (diameter ÷ 2)² × depth × filter count. After changing dimensions, replace the volume and check the draft quantity again.</p>
+        </details>
       </div>
     </div>
     <div class="tx-box" data-clarity-mask="true">
@@ -237,6 +251,30 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
         <button type="button" data-plan="clear" data-carbon="clear">Reset</button>
         <small id="carbon-privacy">Check the final fill weight before ordering. Only the estimated kg go into the draft. Cost uses your currency and excludes labor.</small>
       </div>
+    </div>
+  </div>
+</section>
+<section class="tx-decision" id="gac-sieve-report" tabindex="-1" aria-labelledby="tx-question">
+  <div class="container">
+    <div>
+      <span class="section-label">Filter media replacement</span>
+      <h2 id="tx-question">Comparing 8×30 and 12×40 mesh activated carbon</h2>
+      <h3>Two bags say 8×30. Why ask for a sieve report?</h3>
+      <p>The label gives a size range. It leaves open how much carbon falls at the fine or coarse end. Ask for the percentage retained on each intermediate sieve, plus the oversize and undersize limits, using the same sieve standard.</p>
+      <p>Before switching to 12×40, check the support screen opening, flow and backwash limits with the filter supplier. Compare refill weights using a loading density confirmed for each grade and bed condition.</p>
+      <a class="tx-other" href="coconut-shell-activated-carbon.html#coconut-grade-check">Compare coal and coconut shell GAC ↗</a>
+    </div>
+    <div class="tx-ask tx-box">
+      <h3>For a granular carbon quote</h3>
+      <ul><li>Sieve distribution and size limits</li><li>Loading density and measurement basis</li><li>Ash and pH limits for an acid-washed grade</li></ul>
+      <fieldset data-clarity-mask="true" hidden>
+        <legend>Choose what you want us to check (optional)</legend>
+        <label><input type="checkbox" autocomplete="off" value="Sieve distribution and size limits"><span>Sieve distribution and size limits</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Loading density and measurement basis"><span>Loading density and measurement basis</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Ash and pH limits for an acid-washed grade"><span>Ash and pH limits for an acid-washed grade</span></label>
+      </fieldset>
+      <a class="tx-review" href="#contact">Add quantity and port ↓</a>
+      <small hidden>Selected items appear in your draft. Review them before sending.</small>
     </div>
   </div>
 </section>
@@ -286,12 +324,17 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
   <div class="container">
     <h2 tabindex="-1">Request a granular carbon quote</h2>
     <p>Share the mesh range, current grade or performance requirement. Include the quantity, destination and any required test method or delivery schedule.</p>
-    <fieldset class="rfq" hidden data-clarity-mask="true" data-label="crushed granular activated carbon">
+    <fieldset id="carbon-draft" tabindex="-1" class="rfq" hidden data-clarity-mask="true" data-label="crushed granular activated carbon">
     <legend>Prepare your message <span>· All fields optional</span></legend>
     <div class="rfq-grid">
       <label>Mesh or current grade<input type="text" maxlength="80" autocomplete="off" data-field="Requirement"></label>
       <label>Quantity with unit<input type="text" maxlength="98" autocomplete="off" data-field="Quantity"></label>
       <label>Destination port or city<input type="text" maxlength="55" autocomplete="off" data-field="Destination"></label>
+    </div>
+    <input type="hidden" data-field="Please check" autocomplete="off">
+    <div class="tx-chosen" hidden>
+      <div role="status"><strong>Please check</strong> · <span></span></div>
+      <a href="#gac-sieve-report">Edit checks ↑</a><button type="button">Clear checks</button>
     </div>
     <small>Review and send in WhatsApp or your email app. You can attach a label or data sheet there.</small>
   </fieldset>

@@ -120,6 +120,8 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
  .carbon-gallery .media-frame{width:100%}
 }
 </style>
+<link rel="stylesheet" href="carbon-buying.css">
+<script src="carbon-buying.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="pellet-carbon">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -182,7 +184,7 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
         <p>Send the diameter in mm, required adsorption test, net weight and destination port for a comparable offer. If your specification limits fines or pellet length, include those limits too.</p>
         <p>To compare the price of one refill, multiply the fill weight in kg by the delivered price per metric tonne and divide by 1,000. Compare service life only when you have operating data under similar conditions.</p>
         <div class="product-compare-links"><a href="#contact">Get a pellet quote ↓</a>
-          <a href="#pellet-grade">Check diameter ↓</a></div>
+          <a href="#pellet-grade">Check diameter ↓</a> <a class="tx-check-jump" href="#pellet-replacement">Check a VOC replacement ↓</a></div>
       </div>
     </div>
     <div class="tx-box" data-clarity-mask="true">
@@ -205,6 +207,30 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
         <button type="button" data-plan="clear" data-carbon="clear">Reset</button>
         <small id="carbon-privacy">The estimate uses your currency. Only the total kg can be added to the draft. Confirm packing for the grade you select.</small>
       </div>
+    </div>
+  </div>
+</section>
+<section class="tx-decision" id="pellet-replacement" tabindex="-1" aria-labelledby="tx-question">
+  <div class="container">
+    <div>
+      <span class="section-label">Gas filter replacement</span>
+      <h2 id="tx-question">Activated carbon pellets for VOC removal</h2>
+      <h3>Do the replacement pellets have to be the same diameter?</h3>
+      <p>Start with the diameter specified for your adsorber. If a supplier proposes a different size, compare pressure drop at the same airflow and bed depth. Keep pellet length and the allowed amount of fines on separate lines.</p>
+      <p>For a solvent stream, list the vapors, inlet concentration, temperature and relative humidity if known. Ask which adsorption test relates to your target vapor before comparing price or service life.</p>
+      <a class="tx-other" href="honeycomb-activated-carbon.html#honeycomb-replacement">Replacing a block with square channels? ↗</a>
+    </div>
+    <div class="tx-ask tx-box">
+      <h3>For a VOC filter quote</h3>
+      <ul><li>Pellet diameter and fines limits</li><li>Pressure drop at my airflow</li><li>Adsorption test for my target vapor</li></ul>
+      <fieldset data-clarity-mask="true" hidden>
+        <legend>Choose what you want us to check (optional)</legend>
+        <label><input type="checkbox" autocomplete="off" value="Pellet diameter and fines limits"><span>Pellet diameter and fines limits</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Pressure drop at my airflow"><span>Pressure drop at my airflow</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Adsorption test for my target vapor"><span>Adsorption test for my target vapor</span></label>
+      </fieldset>
+      <a class="tx-review" href="#contact">Add quantity and port ↓</a>
+      <small hidden>Selected items appear in your draft. Review them before sending.</small>
     </div>
   </div>
 </section>
@@ -233,12 +259,17 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
 <section class="contact product-contact-section" id="contact">
  <div class="container"><h2 tabindex="-1">Request a quote for carbon pellets</h2>
     <p>Share the diameter, target compound and test requirement. Include the fill weight per change and your port. Attach a label or a photo with a ruler in the message if available.</p>
- <fieldset class="rfq" hidden data-clarity-mask="true" data-label="pellet activated carbon">
+ <fieldset id="carbon-draft" tabindex="-1" class="rfq" hidden data-clarity-mask="true" data-label="pellet activated carbon">
     <legend>Prepare your message <span>· All fields optional</span></legend>
     <div class="rfq-grid">
       <label>Diameter (mm) or application<input type="text" maxlength="80" autocomplete="off" data-field="Requirement"></label>
       <label>Quantity with unit<input type="text" maxlength="32" autocomplete="off" data-field="Quantity"></label>
       <label>Destination port or city<input type="text" maxlength="55" autocomplete="off" data-field="Destination"></label>
+    </div>
+    <input type="hidden" data-field="Please check" autocomplete="off">
+    <div class="tx-chosen" hidden>
+      <div role="status"><strong>Please check</strong> · <span></span></div>
+      <a href="#pellet-replacement">Edit checks ↑</a><button type="button">Clear checks</button>
     </div>
     <small>Review and send in WhatsApp or your email app. You can attach a label or data sheet there.</small>
   </fieldset>

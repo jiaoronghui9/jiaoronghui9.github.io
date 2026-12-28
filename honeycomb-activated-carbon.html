@@ -121,6 +121,8 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
  .carbon-gallery .media-frame{width:100%}
 }
 </style>
+<link rel="stylesheet" href="carbon-buying.css">
+<script src="carbon-buying.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="honeycomb-carbon">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -183,7 +185,7 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
         <p>For a quote from China, specify the block size, channel pattern, number of pieces and delivery point. We check material, packing and document availability for the proposed grade.</p>
         <p>For a carton quote, multiply the carton price by the number of cartons. Divide the goods total plus any separate freight by the number of blocks shipped. Use the same block size and air path for both offers.</p>
         <div class="product-compare-links"><a href="#contact">Get a block quote ↓</a>
-          <a href="#block-fit">Check fit and airflow ↓</a></div>
+          <a href="#block-fit">Check fit and airflow ↓</a> <a class="tx-check-jump" href="#honeycomb-replacement">Compare channel patterns ↓</a></div>
       </div>
     </div>
     <div class="tx-box" data-clarity-mask="true">
@@ -205,6 +207,30 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
         <button type="button" data-plan="clear" data-carbon="clear">Reset</button>
         <small id="carbon-privacy">Use one currency. A blank freight field adds nothing. Only the block count can be added to your draft.</small>
       </div>
+    </div>
+  </div>
+</section>
+<section class="tx-decision" id="honeycomb-replacement" tabindex="-1" aria-labelledby="tx-question">
+  <div class="container">
+    <div>
+      <span class="section-label">VOC filter changeout</span>
+      <h2 id="tx-question">How to compare honeycomb carbon replacement blocks</h2>
+      <h3>Both blocks fit the frame. Will the airflow match?</h3>
+      <p>Mark the inlet face on a drawing and show the direction of airflow. Ask for the channel density in cells per square inch (CPSI) and the open area of the face. A photo with a ruler helps if the original drawing is missing.</p>
+      <p>Compare pressure drop at the same face velocity and total bed depth. If moisture resistance matters, state whether the blocks face humid air or liquid droplets and ask how the proposed grade was tested.</p>
+      <a class="tx-other" href="pellet-activated-carbon.html#pellet-replacement">Using loose cylindrical pellets? ↗</a>
+    </div>
+    <div class="tx-ask tx-box">
+      <h3>For a block replacement quote</h3>
+      <ul><li>Inlet face, CPSI and open area</li><li>Pressure drop and test conditions</li><li>Moisture resistance test method</li></ul>
+      <fieldset data-clarity-mask="true" hidden>
+        <legend>Choose what you want us to check (optional)</legend>
+        <label><input type="checkbox" autocomplete="off" value="Inlet face, CPSI and open area"><span>Inlet face, CPSI and open area</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Pressure drop and test conditions"><span>Pressure drop and test conditions</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Moisture resistance test method"><span>Moisture resistance test method</span></label>
+      </fieldset>
+      <a class="tx-review" href="#contact">Add quantity and port ↓</a>
+      <small hidden>Selected items appear in your draft. Review them before sending.</small>
     </div>
   </div>
 </section>
@@ -248,12 +274,17 @@ section.carbon-pricing[id] {scroll-margin-top:0; background:#f2f7f8}
 <section class="contact product-contact-section" id="contact">
  <div class="container"><h2 tabindex="-1">Request a honeycomb carbon quote</h2>
     <p>List the face dimensions, depth, channel size and piece count. Include the VOC or odor you need to control and your port. You can attach a face and side photo in your message.</p>
- <fieldset class="rfq" hidden data-clarity-mask="true" data-label="honeycomb activated carbon">
+ <fieldset id="carbon-draft" tabindex="-1" class="rfq" hidden data-clarity-mask="true" data-label="honeycomb activated carbon">
     <legend>Prepare your message <span>· All fields optional</span></legend>
     <div class="rfq-grid">
       <label>Block dimensions in mm<input type="text" maxlength="80" autocomplete="off" data-field="Requirement"></label>
       <label>Quantity with unit<input type="text" maxlength="98" autocomplete="off" data-field="Quantity"></label>
       <label>Destination port or city<input type="text" maxlength="55" autocomplete="off" data-field="Destination"></label>
+    </div>
+    <input type="hidden" data-field="Please check" autocomplete="off">
+    <div class="tx-chosen" hidden>
+      <div role="status"><strong>Please check</strong> · <span></span></div>
+      <a href="#honeycomb-replacement">Edit checks ↑</a><button type="button">Clear checks</button>
     </div>
     <small>Review and send in WhatsApp or your email app. You can attach a label or data sheet there.</small>
   </fieldset>

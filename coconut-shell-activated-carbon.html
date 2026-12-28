@@ -121,6 +121,8 @@ main a:focus-visible,summary:focus-visible{outline:3px solid #128696;outline-off
  .shell-price .trade-note{padding:18px}
 }
 </style>
+<link rel="stylesheet" href="carbon-buying.css">
+<script src="carbon-buying.js" defer></script>
 </head>
 <body data-inquiry-page="product" data-inquiry-product="coconut-carbon">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -198,10 +200,34 @@ main a:focus-visible,summary:focus-visible{outline:3px solid #128696;outline-off
         <p>The 1,100 mg/g value applies to this sample. If you require a minimum value, include the limit and test method so we can check them for the proposed grade.</p>
       </article>
     </div>
-    <a href="#contact">Send my grade requirements ↓</a>
+    <a href="#contact">Send my grade requirements ↓</a> <a class="tx-check-jump" href="#coconut-grade-check">Compare replacement grades ↓</a>
   </div>
 </section>
 
+<section class="tx-decision" id="coconut-grade-check" tabindex="-1" aria-labelledby="tx-question">
+  <div class="container">
+    <div>
+      <span class="section-label">Filter media comparison</span>
+      <h2 id="tx-question">Coconut shell vs coal-based granular activated carbon</h2>
+      <h3>Can I order a replacement from the iodine number alone?</h3>
+      <p>The 1,100 mg/g result belongs to the sample shown above. If your order requires an iodine minimum, state the limit and method separately. Ask for the proposed grade’s sieve distribution, hardness and loading density before estimating the refill weight.</p>
+      <p>For a change of raw material, compare performance on the same water at the same flow and contact time. Agree on the outlet target and when the media must be replaced. Compare cost for the volume actually treated to that target.</p>
+      <a class="tx-other" href="crushed-coal-activated-carbon.html#gac-sieve-report">Check an existing coal GAC specification ↗</a>
+    </div>
+    <div class="tx-ask tx-box">
+      <h3>For a coconut shell GAC quote</h3>
+      <ul><li>Iodine test method and grade limit</li><li>Mesh distribution and hardness</li><li>Loading density for my filter bed</li></ul>
+      <fieldset data-clarity-mask="true" hidden>
+        <legend>Choose what you want us to check (optional)</legend>
+        <label><input type="checkbox" autocomplete="off" value="Iodine test method and grade limit"><span>Iodine test method and grade limit</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Mesh distribution and hardness"><span>Mesh distribution and hardness</span></label>
+        <label><input type="checkbox" autocomplete="off" value="Loading density for my filter bed"><span>Loading density for my filter bed</span></label>
+      </fieldset>
+      <a class="tx-review" href="#contact">Add quantity and port ↓</a>
+      <small hidden>Selected items appear in your draft. Review them before sending.</small>
+    </div>
+  </div>
+</section>
 <section id="pricing" class="buy-note" tabindex="-1" aria-labelledby="cost-title">
   <div class="container shell-price">
     <div>
@@ -244,14 +270,19 @@ main a:focus-visible,summary:focus-visible{outline:3px solid #128696;outline-off
   <div class="container">
     <h2 tabindex="-1">Request a coconut shell carbon quote</h2>
     <p>Mention the sample if it matches your needs, or specify your own mesh and iodine limits.</p>
-    <fieldset class="rfq" hidden data-clarity-mask="true" data-label="coconut shell activated carbon (sample iodine value: 1,100 mg/g)">
+    <fieldset id="carbon-draft" tabindex="-1" class="rfq" hidden data-clarity-mask="true" data-label="coconut shell activated carbon (sample iodine value: 1,100 mg/g)">
       <legend>Prepare your message <span>· All fields optional</span></legend>
       <div class="rfq-grid">
         <label>Mesh, iodine value or application<input type="text" maxlength="95" autocomplete="off" data-field="Requirement"></label>
         <label>Quantity with unit<input type="text" maxlength="54" autocomplete="off" data-field="Quantity"></label>
         <label>Destination port or city<input type="text" maxlength="55" autocomplete="off" data-field="Destination"></label>
       </div>
-      <small>Review and send in WhatsApp or your email app. You can attach a photo or data sheet there.</small>
+      <input type="hidden" data-field="Please check" autocomplete="off">
+    <div class="tx-chosen" hidden>
+      <div role="status"><strong>Please check</strong> · <span></span></div>
+      <a href="#coconut-grade-check">Edit checks ↑</a><button type="button">Clear checks</button>
+    </div>
+    <small>Review and send in WhatsApp or your email app. You can attach a photo or data sheet there.</small>
     </fieldset>
     <div class="hero-cta product-quote-actions">
         <a class="btn-primary product-quote-wa" data-inquiry-product="coconut-carbon" href="https://wa.me/8619937378850?text=Hello%20Taixinchang%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote%20for%20coconut%20shell%20activated%20carbon%20(sample%20iodine%20value%3A%201%2C100%20mg%2Fg).%0AApplication%20or%20required%20mesh%3A%20%0AQuantity%3A%20%0ADestination%20port%3A%20" target="_blank" rel="noopener noreferrer"><span>Quote on WhatsApp</span><span>+86 199 3737 8850</span></a>
