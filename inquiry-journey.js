@@ -22,7 +22,7 @@
     'pfs', 'pafc', 'sodium-acetate', 'sodium-acetate-trihydrate',
     'briquetted-carbon', 'powdered-carbon', 'coconut-carbon', 'sodium-hypochlorite'
   ]);
-  var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection', 'sodium-acetate-cost']);
+  var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection', 'sodium-acetate-cost', 'slow-tailings-settling-pam', 'wet-filter-press-cake', 'textile-wastewater-color-after-coagulation', 'pam-molecular-weight-charge-density', 'coconut-shell-vs-coal-carbon-water-filters', 'ro-scale-hardness-silica-antiscalant']);
 
   function campaignFrom(params) {
     var source = (params.get('utm_source') || '').toLowerCase();
