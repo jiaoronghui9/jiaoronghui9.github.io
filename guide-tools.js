@@ -4,20 +4,70 @@
  const search=q('#kc-search');
  if(search){
    const cards=list('[data-kc-match]'),filters=list('[data-kc-filter]'),field=q('#kc-input');
-   const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-   const words=s=>normalize(s).split(' ').filter(t=>t.length>1&&!['what','the','need','do','we','an','is','am','my','to','in','how','for','from','at','why','after','of','and','on','can','there','are','does','which','using','when','get','with','it','has','too'].includes(t));
+   const {tokens:words,index}=(function prepareIndex(cards) {
+  const skip=new Set(('a an the i am is are was were be been being do does did we us my our your you how why what which when where can could should would with without so too there if this that their these those it for in into on to of at and or by from between after per as than not still have has had get need using use used please help me find want about plant problem problems troubleshooting keeps keep').split(' '));
+  const groups=[
+    'dose dosing dosages dosage dosed','calculate calculation calculations calculating calculator estimate estimating',
+    'liter litre litres liters','kg kilograms kilogram kgs','tonne tonnes ton tons','bag bags','day days daily',
+    'remove removes removing removed removal removals','color colour colors colours colored coloured discoloration discolouration decolourisation decolorisation decolorization decolourization',
+    'dye dyes dyeing dyed','test testing tests','coagulant coagulants','settle settles settling settled','slow slowly slower slowed',
+    'grade grades','polymer polymers','flocculant flocculants','select choose choice choosing selecting selection',
+    'fail fails failed failing failure','cake cakes','sticky sticks sticking stuck','wet wetter','dewater dewatering','filter filters filtration','press pressing',
+    'drop dropping dropped drops decline declines declining decrease decreasing decreased fall falls falling fell reduce reduced reducing reduction lose losing loses lost loss lower low',
+    'antiscalant antiscalants','membrane membranes','scale scaling scales','normalized normalised','deposit deposits',
+    'replace replaced replacing replacement change changes changed changing refill refilling','odor odour','compare comparing comparison compared vs versus',
+    'cost costs price prices','different difference differences','last lasts lasting','stay stays remain remains remaining persists persist persistent','leave leaves leaving left','sheet sheets','cloudy cloudiness turbid turbidity'
+  ];
+  const aliases=new Map();
+  for(const group of groups){
+    const words=group.split(' ');
+    for(const w of words)aliases.set(w,words[0]);
+  }
+  function tokens(text){
+    const clean=text.toLowerCase()
+      .replace(/\b(?:r[. /-]+o|reverse[ -]+osmosis)\b/g,'ro')
+      .replace(/\banti[ -]+scalants?\b/g,'antiscalant')
+      .replace(/\bpoly[ -]?alumini?um[ -]+chloride\b/g,'pac')
+      .replace(/\bpoly[ -]?acrylamide\b/g,'pam')
+      .replace(/\b(?:breaks?|breaking|broke|broken)[ -]+through\b/g,'breakthrough')
+      .replace(/\b(?:doesn|isn|don|aren|didn|can|won)['’]t\b/g,' ')
+      .replace(/\bcannot\b/g,' ')
+      .replace(/\bwaste[ -]+water\b/g,'wastewater');
+    return (clean.match(/[a-z0-9]+/g)||[]).filter(t=>t.length>1&&!skip.has(t)).map(t=>aliases.get(t)||t);
+  }
+  const index=new Map(cards.map(card=>[card,new Set(tokens(card.dataset.kcMatch+' '+card.textContent))]));
+  return {tokens,index};
+})(cards);
+   function hints(tokens){
+ if(tokens.includes('belt')&&(tokens.includes('press')||tokens.includes('cake')||tokens.includes('dewater')))return 'belt';
+ if(tokens.some(t=>['naocl','hypochlorite','bleach'].includes(t))||tokens.includes('chlorine')&&tokens.some(t=>['available','drop','loss','arrival','hypo','delivery','strength','storage','transport','concentration'].includes(t)))return 'chlorine';
+ if(tokens.includes('pam')&&tokens.some(w=>/^dissol|^lump|^clump|^mixing|^prepar/.test(w)))return 'prep';
+ if(tokens.includes('phosphorus')||tokens.includes('phosphate'))return 'phosphorus';
+ if(tokens.includes('pafc'))return 'pafc';
+ if(tokens.includes('pfs'))return 'pfs';
+ return '';
+}
    let active='all';
    const draw=()=>{
      const tokens=words(field.value);
      let n=0;
      for(const card of cards){
-       const text=normalize(card.dataset.kcMatch+' '+card.innerText);
-       const match=(active==='all'||active===card.dataset.category)&&(!field.value.trim()||tokens.length>0||normalize(field.value))&&tokens.every(v=>text.includes(v));
+       const match=(active==='all'||active===card.dataset.category)&&
+         (!field.value.trim()||(tokens.length>0&&tokens.every(v=>index.get(card).has(v))));
        card.hidden=!match;
        if(match)n++;
      }
      q('#kc-total').textContent=n===1?'1 guide':n+' guides';
      q('#kc-empty').hidden=n!==0;
+     const hint=n===0?hints(tokens):'';
+     const extra=q('#kc-related');
+     if(extra){
+       extra.hidden=!hint;
+       q('#kc-fallback-title').textContent=hint?'Start with this check':'No matching guide';
+       q('#kc-retry').hidden=!!hint;
+       if(hint)q('#kc-total').textContent='Related information';
+       for(const div of extra.querySelectorAll('[data-hint]'))div.hidden=div.dataset.hint!==hint;
+     }
      for(const b of filters)b.setAttribute('aria-pressed',String(active===b.dataset.kcFilter));
      q('#kc-reset').hidden=active==='all'&&!field.value;
    };
@@ -25,7 +75,7 @@
    field.addEventListener('input',()=>{active='all';draw()});
    function reset(){active='all';field.value='';draw();field.focus({preventScroll:true})}
    q('#kc-reset').addEventListener('click',reset);
-   field.addEventListener('keydown',e=>{if(e.key==='Escape'){reset()}else if(e.key==='Enter'){e.preventDefault();q('[data-kc-match]:not([hidden])')?.focus()}});
+   field.addEventListener('keydown',e=>{if(e.key==='Escape'){reset()}else if(e.key==='Enter'){e.preventDefault();(q('[data-kc-match]:not([hidden])')||q('#kc-related:not([hidden]) [data-hint]:not([hidden]) a')||q('#kc-reset'))?.focus()}});
    search.hidden=false;draw();window.addEventListener('pageshow',draw);
  }
  const matrix=q('#kc-sheet');if(!matrix)return;

@@ -62,7 +62,7 @@ const raw = new URLSearchParams(location.search);
     'pfs', 'pafc', 'sodium-acetate', 'sodium-acetate-trihydrate',
     'briquetted-carbon', 'powdered-carbon', 'coconut-carbon', 'sodium-hypochlorite'
   ]);
-  var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection', 'sodium-acetate-cost']);
+  var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection', 'sodium-acetate-cost', 'slow-tailings-settling-pam', 'wet-filter-press-cake', 'textile-wastewater-color-after-coagulation', 'pam-molecular-weight-charge-density', 'coconut-shell-vs-coal-carbon-water-filters', 'ro-scale-hardness-silica-antiscalant']);
 
   function campaignFrom(params) {
     var source = (params.get('utm_source') || '').toLowerCase();
@@ -121,7 +121,15 @@ const raw = new URLSearchParams(location.search);
     '/sodium-acetate.html', '/sodium-acetate-trihydrate.html',
     '/sodium-acetate-carbon-source-cost.html', '/sodium-hypochlorite.html',
     '/crushed-coal-activated-carbon.html', '/briquetted-coal-activated-carbon.html',
-    '/powdered-coal-activated-carbon.html', '/coconut-shell-activated-carbon.html'
+    '/powdered-coal-activated-carbon.html', '/coconut-shell-activated-carbon.html',
+    '/technical-guides.html',
+    '/ro-antiscalant.html',
+    '/slow-tailings-settling-pam.html',
+    '/wet-filter-press-cake.html',
+    '/textile-wastewater-color-after-coagulation.html',
+    '/pam-molecular-weight-charge-density.html',
+    '/coconut-shell-vs-coal-carbon-water-filters.html',
+    '/ro-scale-hardness-silica-antiscalant.html'
   ]);
   if (!qa) document.querySelectorAll('a[href]').forEach(function (link) {
     if (link.origin !== location.origin || link.getAttribute('href').charAt(0) === '#' ||

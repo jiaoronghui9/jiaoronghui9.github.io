@@ -1,0 +1,9 @@
+.tx-guide-links {color:#183747;max-width:1152px;width:calc(100% - 48px);margin:0 auto 28px;padding:18px 22px;background:#eef7f6;border-radius:8px;border:1px solid #c2dcd9;border-left:4px solid #117969;display:flex;align-items:flex-start;gap:12px 28px;position:relative}
+.tx-guide-links strong {font:700 .82rem/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.075em;text-transform:uppercase;display:inline-block;color:#0e655b;padding:12px 0;white-space:nowrap}
+.tx-guide-links div{min-width:0;flex:1}
+.tx-guide-links a {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;min-height:44px;font-size:1rem;line-height:1.5;color:#074d61;text-decoration:underline;text-underline-offset:4px;font-weight:600;overflow-wrap:anywhere}
+.tx-guide-links a+a {border-top:1px solid #cadae0}
+.tx-guide-links a span{font-size:1.12rem;line-height:1;color:#116c68}
+.tx-guide-links a:hover{color:#843f08}
+.tx-guide-links a:focus-visible{outline:3px solid #11796f;outline-offset:2px}
+@media(max-width:760px){.tx-guide-links{width:calc(100% - 36px);padding:14px 16px;margin-bottom:18px;display:block}.tx-guide-links strong{padding:2px 0 4px}.tx-guide-links a{font-size:.97rem;gap:9px}}
