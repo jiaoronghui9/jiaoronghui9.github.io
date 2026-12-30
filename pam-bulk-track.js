@@ -62,7 +62,7 @@ const raw = new URLSearchParams(location.search);
     'pfs', 'pafc', 'sodium-acetate', 'sodium-acetate-trihydrate',
     'briquetted-carbon', 'powdered-carbon', 'coconut-carbon', 'sodium-hypochlorite'
   ]);
-  var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection', 'sodium-acetate-cost', 'slow-tailings-settling-pam', 'wet-filter-press-cake', 'textile-wastewater-color-after-coagulation', 'pam-molecular-weight-charge-density', 'coconut-shell-vs-coal-carbon-water-filters', 'ro-scale-hardness-silica-antiscalant']);
+  var inquiryGuides = new Set(['pac-dosage', 'pac-pam-selection', 'sodium-acetate-cost', 'slow-tailings-settling-pam', 'wet-filter-press-cake', 'textile-wastewater-color-after-coagulation', 'pam-molecular-weight-charge-density', 'coconut-shell-vs-coal-carbon-water-filters', 'ro-scale-hardness-silica-antiscalant', 'cold-water-pac-flocculation', 'liquid-pac-dose-after-delivery', 'milky-oily-wastewater-after-skimming', 'high-total-phosphorus-low-orthophosphate', 'pafc-floc-size-short-filter-runs', 'coal-washery-pam-after-feed-change', 'pam-price-per-dry-tonne', 'carbon-filter-pressure-drop-after-refill', 'activated-carbon-makeup-after-reactivation', 'voc-spikes-carbon-adsorber-shift-change', 'honeycomb-carbon-high-voc-after-replacement', 'powdered-activated-carbon-earthy-odor', 'ro-pressure-drop-after-polymer-change', 'cooling-tower-deposits-after-blowdown-reduction', 'steel-coupons-copper-alloy-corrosion', 'wastewater-foam-returns-after-defoamer', 'paper-machine-drainage-entrained-air', 'coating-craters-pinholes-after-defoaming', 'high-total-nitrogen-sodium-acetate']);
 
   function campaignFrom(params) {
     var source = (params.get('utm_source') || '').toLowerCase();
